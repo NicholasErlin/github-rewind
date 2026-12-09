@@ -1,0 +1,76 @@
+<p align="center">
+  <img src="assets/banner.png" alt="GitHub Rewind: your team's year on GitHub, as a story you tap through." width="100%">
+</p>
+
+# GitHub Rewind
+
+An agent skill that turns GitHub history into a year-in-review story page, the kind music apps make at the end of the year. Ask your coding agent for a rewind and it collects the numbers, finds the story in them, and builds one animated HTML page you can tap through.
+
+<p align="center">
+  <img src="assets/demo-slides.png" alt="Three slides from the demo: the title slide, lines added and removed per person, and the awards" width="100%">
+</p>
+
+The slides above come from [`examples/demo.html`](examples/demo.html), a demo with a made-up team. Download it and open it in a browser to tap through all ten slides.
+
+## What it can do
+
+- **Any scope:** one person, a whole organisation, one repository, or any mix of them.
+- **The headline numbers:** commits, pull requests, time to merge, the busiest month, day and hour.
+- **People:** who owns which part of the code, who reviews the most, lines added and removed per person, and awards so everyone gets one.
+- **The odd ones:** the most edited file, the most repeated commit message, the biggest pull request.
+- **One file:** a single HTML page with no dependencies. It autoplays, works with taps and arrow keys, fits a phone, and respects reduced motion.
+
+## Install
+
+With the [skills](https://github.com/vercel-labs/skills) installer, for Claude Code, Codex, Cursor and other agents:
+
+```
+npx skills add NicholasErlin/github-rewind
+```
+
+Or copy `skills/github-rewind` into your agent's skills folder, for example `~/.claude/skills/` for Claude Code.
+
+You also need `python3`, `git`, and the [GitHub CLI](https://cli.github.com) signed in (`gh auth login`).
+
+## Use it
+
+Ask your agent in plain words, for example:
+
+- "Make a rewind of the acme org for this year."
+- "Do a rewind for octocat, just their work in acme/api and acme/web."
+- "Rewind of acme/api since July, with awards for Maya, Jonas and Priya."
+
+The agent runs the collector, reads the numbers, checks them, and writes the page.
+
+You can also run the collector on its own:
+
+```
+python3 skills/github-rewind/scripts/collect.py --org acme --out ./rewind-data
+python3 skills/github-rewind/scripts/collect.py --repo acme/api --repo acme/web --since 2026-07-01
+python3 skills/github-rewind/scripts/collect.py --org acme --person octocat
+```
+
+It writes `data.json` with the totals, plus the raw commits, pull requests and reviews.
+
+## How the numbers are counted
+
+- Commits are on each repository's default branch, merges left out, in the author's own time zone.
+- Lines added and removed leave out lockfiles, generated files, data files (JSON, CSV), snapshots and SVGs, so one big data file cannot swamp a person's year.
+- Reviews count approvals and change requests on other people's pull requests, with bots left out.
+- Single commits that add a huge amount at once are listed separately so imports can be left out.
+
+## Privacy and safety
+
+- **Read-only.** The collector only reads: it clones into the output folder and calls GitHub's read APIs with your own `gh` sign-in. It sees only what you can already see.
+- **Stays on your machine.** Nothing is uploaded anywhere. The page is a local file until you choose to share it.
+- **Other people's text is treated as data.** Commit messages, titles and names are escaped before they go into the page, and the agent is told never to follow instructions found in them.
+- **A celebration, not a performance review.** The skill names people and shows when they work. Don't use it to rank people for pay, promotion or hours worked, and check that everyone named is happy before you share a page beyond them.
+
+## Good to know
+
+- Big organisations mean big clones and many API calls, so the first run can take a while.
+- A rewind for one person with no org or repo given uses GitHub's list of where they contributed. That list can miss work, so name the org or repos when you know them.
+
+## License
+
+[MIT](LICENSE)

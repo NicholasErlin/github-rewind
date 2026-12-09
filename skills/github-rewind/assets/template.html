@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-sans,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif)}
+  .wrap{max-width:760px;margin:0 auto}
+  .stage{position:relative;height:620px;border-radius:calc(var(--radius,12px) + 8px);overflow:hidden;background:#0b0a14;color:#fff;user-select:none;-webkit-user-select:none;cursor:pointer;isolation:isolate}
+  .slide{position:absolute;inset:0;padding:64px 34px 58px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+  .slide.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+  .bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+  .blob{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 14s ease-in-out infinite alternate}
+  .blob.b{animation-duration:18s;animation-direction:alternate-reverse}
+  @keyframes drift{from{transform:translate(-12%,-8%) scale(1)}to{transform:translate(14%,12%) scale(1.25)}}
+  .t1 .bg{background:#170b2e}.t1 .a{background:#7c3aed;left:-20%;top:-25%}.t1 .b{background:#ec4899;right:-25%;bottom:-30%}
+  .t2 .bg{background:#04202a}.t2 .a{background:#0891b2;left:-25%;top:-20%}.t2 .b{background:#10b981;right:-25%;bottom:-35%}
+  .t3 .bg{background:#2a1005}.t3 .a{background:#ea580c;left:-20%;bottom:-30%}.t3 .b{background:#e11d48;right:-25%;top:-30%}
+  .t4 .bg{background:#0a1433}.t4 .a{background:#2563eb;right:-20%;top:-25%}.t4 .b{background:#7c3aed;left:-25%;bottom:-35%}
+  .t5 .bg{background:#1d1503}.t5 .a{background:#ca8a04;left:-25%;top:-30%}.t5 .b{background:#ea580c;right:-25%;bottom:-30%}
+  .t6 .bg{background:#052016}.t6 .a{background:#059669;right:-25%;top:-25%}.t6 .b{background:#0d9488;left:-20%;bottom:-35%}
+  .r{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:0s}
+  .on .r{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 110ms + 150ms)}
+  .kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.8;margin:0 0 10px}
+  .big{font-size:clamp(54px,14vw,104px);line-height:.95;font-weight:800;letter-spacing:-.04em;margin:0;font-variant-numeric:tabular-nums}
+  .mid{font-size:clamp(30px,7.4vw,50px);line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:0}
+  .lead{font-size:clamp(17px,3.4vw,22px);line-height:1.3;font-weight:600;margin:10px 0 0;max-width:30ch}
+  .note{font-size:14px;line-height:1.45;opacity:.85;margin:14px 0 0;max-width:52ch}
+  .note b{opacity:1;font-weight:700}
+  .bars{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:22px}
+  .bars i{flex:1;background:rgba(255,255,255,.9);border-radius:4px 4px 0 0;transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.2,.8,.2,1);min-height:2px}
+  .bars i.hi{background:#fde047}
+  .on .bars i{transform:scaleY(1);transition-delay:calc(var(--i) * 35ms + 500ms)}
+  .axis{display:flex;gap:4px;margin-top:6px;font-size:11px;opacity:.7}
+  .axis span{flex:1;text-align:center}
+  .rows{margin-top:18px;display:grid;gap:9px}
+  .row{display:grid;grid-template-columns:132px 1fr 52px;align-items:center;gap:10px;font-size:14px;font-weight:600}
+  .row .tr{height:12px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+  .row .tr i{display:block;height:100%;border-radius:6px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .on .row .tr i{transform:scaleX(var(--w));transition-delay:calc(var(--i) * 90ms + 450ms)}
+  .row .v{text-align:right;font-variant-numeric:tabular-nums}
+  .pm{margin-top:18px;display:grid;gap:11px}
+  .pmr{display:grid;grid-template-columns:150px 1fr 60px;align-items:center;gap:12px}
+  .pmr .nm{font-size:14px;font-weight:700;line-height:1.25}
+  .pmr .nm small{display:block;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;opacity:.92}
+  .pmr .p{color:#86efac}.pmr .m{color:#fca5a5}
+  .pmr .tr{display:grid;gap:3px}
+  .pmr .tr i{display:block;height:7px;border-radius:4px;width:calc(var(--w) * 100%);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .pmr .tr .a{background:#4ade80}.pmr .tr .d{background:#f87171}
+  .on .pmr .tr i{transform:scaleX(1);transition-delay:calc(var(--i) * 90ms + 450ms)}
+  .pmr .v{text-align:right;font-weight:800;font-size:18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+  .cell{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px}
+  .cell .k{font-size:12px;opacity:.8;font-weight:600}
+  .cell .n{font-size:clamp(19px,4.6vw,27px);font-weight:800;letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums}
+  .cell .f{font-size:12px;opacity:.7;margin-top:1px;font-variant-numeric:tabular-nums}
+  .list{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .list li{display:flex;gap:12px;align-items:baseline;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.35}
+  .list .n{font-weight:800;font-size:19px;min-width:84px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .list.aw .n{min-width:108px;font-size:15px}
+  .list small{display:block;opacity:.78;font-size:13px}
+  .prog{position:absolute;left:14px;right:14px;top:14px;display:flex;gap:4px;z-index:5}
+  .prog span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+  .prog i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+  .hud{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:12px;z-index:5;opacity:.85}
+  .hud button{font:inherit;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;cursor:pointer}
+  .hud button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .pop{display:inline-block;animation:none}
+  .on .pop{animation:pop .7s cubic-bezier(.2,1.4,.3,1) .35s both}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+  @media (max-width:480px){.stage{height:640px}.slide{padding:56px 20px 56px}.row{grid-template-columns:104px 1fr 46px;font-size:13px}.grid{grid-template-columns:repeat(2,1fr)}.list .n{min-width:70px}.pmr{grid-template-columns:112px 1fr 52px;gap:9px}.pmr .v{font-size:16px}.list.aw .n{min-width:88px}}
+  @media (prefers-reduced-motion:reduce){.blob{animation:none}.r,.bars i,.row .tr i,.slide{transition:none!important}.on .pop{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="{{TITLE}}">
+  <div class="prog" id="prog"></div>
+
+<!--SLIDES-->
+
+  <div class="hud"><span id="count"></span><span><button id="toggle" type="button" aria-label="Pause">Pause</button></span></div>
+</div>
+</div>
+<script>
+(() => {
+  const stage = document.getElementById('stage'), slides = [...stage.querySelectorAll('.slide')];
+  const prog = document.getElementById('prog'), countEl = document.getElementById('count'), toggle = document.getElementById('toggle');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR = 9000; let cur = -1, timer = null, playing = !reduce;
+  const fmt = (n, d) => n.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+
+  stage.querySelectorAll('[data-bars]').forEach(el => {
+    const v = el.dataset.bars.split(',').map(Number), max = Math.max(...v), hi = Number(el.dataset.hi);
+    el.innerHTML = v.map((x, i) => `<i class="${i === hi ? 'hi' : ''}" style="height:${Math.max(2, x / max * 100)}%;--i:${i}" title="${fmt(x, 0)}"></i>`).join('');
+  });
+  stage.querySelectorAll('[data-rows]').forEach(el => {
+    const rows = el.dataset.rows.split(',').map(s => s.split(':')), max = Math.max(...rows.map(r => +r[1]));
+    el.innerHTML = rows.map(([k, n], i) => `<div class="row"><span>${esc(k)}</span><span class="tr"><i style="--w:${(n / max).toFixed(3)};--i:${i}"></i></span><span class="v">${fmt(+n, 0)}${esc(el.dataset.suffix || '')}</span></div>`).join('');
+  });
+  stage.querySelectorAll('[data-pm]').forEach(el => {
+    const k = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : Math.round(n / 1e3) + 'K';
+    const rows = el.dataset.pm.split(',').map(s => s.split(':')).map(([n, a, d]) => [n, +a, +d]), max = Math.max(...rows.map(r => r[1]));
+    el.innerHTML = rows.map(([n, a, d], i) => `<div class="pmr"><div class="nm">${esc(n)}<small><span class="p">+${k(a)}</span> <span class="m">\u2212${k(d)}</span></small></div><div class="tr"><i class="a" style="--w:${(a / max).toFixed(3)};--i:${i}"></i><i class="d" style="--w:${(d / max).toFixed(3)};--i:${i}"></i></div><div class="v">${k(a - d)}</div></div>`).join('');
+  });
+  slides.forEach(() => prog.insertAdjacentHTML('beforeend', '<span><i></i></span>'));
+  const segs = [...prog.children];
+
+  function countUp(el) {
+    const to = +el.dataset.count, dec = +(el.dataset.dec || 0);
+    if (reduce) { el.textContent = fmt(to, dec); return; }
+    const t0 = performance.now(), ms = 1300, run = el._run = (el._run || 0) + 1;
+    const step = t => { if (run !== el._run) return; const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 4); el.textContent = fmt(to * e, dec); if (p < 1 && el.closest('.on')) requestAnimationFrame(step); else el.textContent = fmt(to, dec); };
+    el.textContent = fmt(0, dec); requestAnimationFrame(step);
+  }
+  let bar = null;
+  function schedule() {
+    clearTimeout(timer);
+    if (bar) { bar.cancel(); bar = null; }
+    segs.forEach((s, i) => { s.firstElementChild.style.transform = i < cur ? 'scaleX(1)' : 'scaleX(0)'; });
+    const last = cur === slides.length - 1, fill = segs[cur].firstElementChild;
+    if (playing && !last) {
+      bar = fill.animate([{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}], {duration: DUR, easing: 'linear', fill: 'forwards'});
+      timer = setTimeout(() => go(cur + 1), DUR);
+    } else fill.style.transform = 'scaleX(1)';
+    toggle.textContent = last ? 'Replay' : playing ? 'Pause' : 'Play';
+    toggle.setAttribute('aria-label', toggle.textContent);
+  }
+  function go(n) {
+    n = Math.max(0, Math.min(slides.length - 1, n)); if (n === cur) return;
+    slides.forEach((s, i) => s.classList.toggle('on', i === n)); cur = n;
+    slides[n].querySelectorAll('[data-count]').forEach(countUp);
+    countEl.textContent = (n + 1) + ' / ' + slides.length; schedule();
+  }
+  stage.addEventListener('click', e => {
+    if (e.target.closest('button')) return;
+    const r = stage.getBoundingClientRect(); go(cur + ((e.clientX - r.left) < r.width * .3 ? -1 : 1));
+  });
+  toggle.addEventListener('click', () => { if (cur === slides.length - 1) { playing = !reduce; cur = -1; go(0); } else { playing = !playing; schedule(); } });
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1);
+    else if (e.key === ' ' && document.activeElement !== toggle) { e.preventDefault(); toggle.click(); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else schedule(); });
+  go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>
