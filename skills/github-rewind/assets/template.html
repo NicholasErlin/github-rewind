@@ -120,11 +120,12 @@
       <p class="kick">Share it</p>
       <h2 class="mid">Pick your card.</h2>
       <div class="sh-looks" id="sh-looks" role="group" aria-label="Card design"></div>
-      <div class="sh-opts" role="group" aria-label="What the card shows">
+      <div class="sh-opts" role="group" aria-label="Card and video options">
         <button type="button" id="sh-size">Size: story</button>
         <button type="button" id="sh-unmerged" aria-pressed="true">Not merged yet</button>
         <button type="button" id="sh-tokens" aria-pressed="true">Tokens</button>
         <button type="button" id="sh-names" aria-pressed="false">Private repo names</button>
+        <button type="button" id="sh-music" aria-pressed="true">Music</button>
       </div>
       <div class="sh-acts">
         <button type="button" id="sh-share">Share</button>
@@ -140,6 +141,7 @@
 </div>
 </div>
 <script type="application/json" id="card">{{CARD}}</script>
+<script type="text/plain" id="music">{{MUSIC}}</script>
 <script>
 // The share slide: draws the numbers in #card onto a canvas, in one of seven looks, each in five colours. Each look also moves, and can be saved as a video. Nothing leaves the page until the person shares it.
 (() => {
@@ -149,7 +151,7 @@
   if (!root || !card || !card.days) { if (root) root.remove(); return; }  // no numbers, no share slide
 
   const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', MONO = 'ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace', SERIF = 'Georgia,serif';
-  const pick = {look: 'city', tint: {}, tall: true, unmerged: !!card.unmerged, tokens: !!card.tokens, names: false};
+  const pick = {look: 'city', tint: {}, tall: true, unmerged: !!card.unmerged, tokens: !!card.tokens, names: false, music: true};
   const num = x => x.toLocaleString('en-US');
   const short = x => x >= 999.5e6 ? (x / 1e9).toFixed(1) + 'B' : x >= 999500 ? (x / 1e6).toFixed(2) + 'M' : x >= 1e4 ? Math.round(x / 1e3) + 'K' : num(x);
   const many = (n, one, more = one + 's') => num(n) + ' ' + (n === 1 ? one : more);
@@ -605,40 +607,54 @@
 
   // The film as an MP4, made in the browser. Every frame is drawn on its own, so a slow computer only takes longer. `busy` hears how far it is and may say stop.
   const nap = () => new Promise(done => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); done(); }; c.port2.postMessage(0); });
-  async function movie(f, busy) {
+  async function movie(f, sound, busy) {
     let config, info, failed; const parts = [], canvas = document.createElement('canvas'), g = canvas.getContext('2d'); canvas.width = f.W; canvas.height = f.H;
     for (const [framerate, codec] of [[60, 'avc1.64002a'], [60, 'avc1.4d402a'], [60, 'avc1.42002a'], [30, 'avc1.640028'], [30, 'avc1.420028']]) { const c = {codec, framerate, width: f.W, height: f.H, bitrate: 10e6, avc: {format: 'avc'}}; if ((await VideoEncoder.isConfigSupported(c).catch(() => ({}))).supported) { config = c; break; } }
     if (!config) throw new Error('no H.264 encoder');
-    const fps = config.framerate, total = Math.round(f.length * fps), coder = new VideoEncoder({error: e => { failed = e; }, output: (chunk, meta) => { const b = new Uint8Array(chunk.byteLength); chunk.copyTo(b); parts.push({b, key: chunk.type === 'key'}); info ??= meta.decoderConfig; }}); coder.configure(config);
+    const fps = config.framerate, total = Math.round(Math.max(f.length, sound.length * 1024 / 48000) * fps), coder = new VideoEncoder({error: e => { failed = e; }, output: (chunk, meta) => { const b = new Uint8Array(chunk.byteLength); chunk.copyTo(b); parts.push({b, key: chunk.type === 'key'}); info ??= meta.decoderConfig; }}); coder.configure(config);
     for (let i = 0; i < total; i++) {
       if (failed) throw failed; if (!busy(i / total)) { coder.close(); return null; }
-      f.frame(g, i === total - 1 ? f.length : i / fps); const v = new VideoFrame(canvas, {timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps)}); coder.encode(v, {keyFrame: i % (2 * fps) === 0}); v.close();
+      f.frame(g, i === total - 1 ? f.length : Math.min(i / fps, f.length)); const v = new VideoFrame(canvas, {timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps)}); coder.encode(v, {keyFrame: i % (2 * fps) === 0}); v.close();
       do await nap(); while (coder.encodeQueueSize > 4 && !failed);
     }
-    await coder.flush(); if (failed) throw failed; coder.close(); return mp4(parts, info, f.W, f.H, fps);
+    await coder.flush(); if (failed) throw failed; coder.close(); return mp4(parts, info, f.W, f.H, fps, sound);
   }
-  // The smallest MP4 that plays everywhere: one video track, its index in front of the pictures.
-  function mp4(parts, info, W, H, fps) {
-    const n4 = v => [v >>> 24, v >>> 16 & 255, v >>> 8 & 255, v & 255], n2 = v => [v >>> 8 & 255, v & 255], none = k => Array(k).fill(0), word = s => [...s].map(q => q.charCodeAt(0));
-    const atom = (type, ...body) => { const b = body.flat(); return [...n4(b.length + 8), ...word(type), ...b]; }, matrix = [n4(65536), none(12), n4(65536), none(12), n4(1073741824)].flat(), count = parts.length, d = info.description, about = info.colorSpace || {};
+  // The tune for the video, already coded as AAC because not every browser can code sound. The page cuts it on whole beats, so that its last chord lands as the
+  // card comes to rest. In the file: a silent frame, the tape, the tune, three later places to start, and a bridge for when two beats are left out.
+  const tune = (() => { try { const b = Uint8Array.from(atob($('music').textContent.trim()), q => q.charCodeAt(0)), all = []; for (let i = 0; i < b.length;) { const n = (b[i + 3] & 3) << 11 | b[i + 4] << 3 | b[i + 5] >> 5; all.push(b.subarray(i + 7, i + n)); i += n; } return all.length === 677 ? all : null; } catch { return null; } })();
+  function score(length, look) {
+    const rest = length - ({receipt: 1.4, calendar: 1.6}[look] || 2.7), secs = clamp(Math.round(rest - 1.85), 3, 10), odd = secs % 2, out = [], put = (at, from, to) => { while (out.length < at) out.push(tune[0]); out.push(...tune.slice(from, to)); };
+    const [head, next, late] = {6: [61, 67, 0], 8: [653, 160, 768], 10: [659, 254, 512], 12: [665, 348, 256]}[16 - odd - secs];
+    put(22, 1, 61); put(Math.round((88800 - late) / 1024) - 1, head, head + 6);
+    if (odd) { put(0, next, 481); put(0, 671, 677); put(0, 534, 653); } else put(0, next, 653);
+    return out;
+  }
+  // The smallest MP4 that plays everywhere: the picture, the sound if there is any, and the index in front of both.
+  function mp4(parts, info, W, H, fps, sound) {
+    const n4 = v => [v >>> 24, v >>> 16 & 255, v >>> 8 & 255, v & 255], n2 = v => [v >>> 8 & 255, v & 255], none = k => Array(k).fill(0), word = s => [...s].map(q => q.charCodeAt(0)), size = list => list.reduce((t, b) => t + b.length, 0);
+    const atom = (type, ...body) => { const b = body.flat(); return [...n4(b.length + 8), ...word(type), ...b]; }, matrix = [n4(65536), none(12), n4(65536), none(12), n4(1073741824)].flat(), pictures = parts.map(p => p.b), count = parts.length, d = info.description, about = info.colorSpace || {};
     const colour = [{bt709: 1, bt470bg: 5, smpte170m: 6}[about.primaries] || 1, {bt709: 1, smpte170m: 6, 'iec61966-2-1': 13}[about.transfer] || 1, {bt709: 1, bt470bg: 5, smpte170m: 6}[about.matrix] || 1].flatMap(n2);
     const avc1 = atom('avc1', none(6), n2(1), none(16), n2(W), n2(H), n4(4718592), n4(4718592), none(4), n2(1), none(32), n2(24), n2(65535), atom('avcC', [...new Uint8Array(d.buffer || d, d.byteOffset || 0, d.byteLength)]), atom('colr', word('nclx'), colour, [about.fullRange ? 128 : 0]));
-    const index = offset => atom('moov', atom('mvhd', none(12), n4(fps), n4(count), n4(65536), n2(256), none(10), matrix, none(24), n4(2)), atom('trak', atom('tkhd', n4(3), none(8), n4(1), none(4), n4(count), none(16), matrix, n4(W * 65536), n4(H * 65536)),
-      atom('mdia', atom('mdhd', none(12), n4(fps), n4(count), n2(21956), none(2)), atom('hdlr', none(8), word('vide'), none(12), word('Video'), none(1)), atom('minf', atom('vmhd', n4(1), none(8)), atom('dinf', atom('dref', none(4), n4(1), atom('url ', n4(1)))),
-        atom('stbl', atom('stsd', none(4), n4(1), avc1), atom('stts', none(4), n4(1), n4(count), n4(1)), atom('stss', none(4), n4(parts.filter(p => p.key).length), parts.flatMap((p, i) => p.key ? n4(i + 1) : [])), atom('stsc', none(4), n4(1), n4(1), n4(count), n4(1)), atom('stsz', none(8), n4(count), parts.flatMap(p => n4(p.b.length))), atom('stco', none(4), n4(1), n4(offset)))))));
+    const mp4a = atom('mp4a', none(6), n2(1), none(8), n2(2), n2(16), none(4), n4(48000 * 65536), atom('esds', none(4), [3, 25, 0, 2, 0, 4, 17, 64, 21, 0, 0, 0], n4(192000), n4(128000), [5, 2, 17, 144, 6, 1, 2])), keys = atom('stss', none(4), n4(parts.filter(p => p.key).length), parts.flatMap((p, i) => p.key ? n4(i + 1) : []));
+    const track = (id, kind, about, w, h, loud, shown, scale, each, entry, extra, list, offset) => atom('trak', atom('tkhd', n4(3), none(8), n4(id), none(4), n4(shown), none(12), n2(loud), none(2), matrix, n4(w * 65536), n4(h * 65536)),
+      atom('mdia', atom('mdhd', none(12), n4(scale), n4(list.length * each), n2(21956), none(2)), atom('hdlr', none(8), word(kind), none(12), word(kind), none(1)), atom('minf', about, atom('dinf', atom('dref', none(4), n4(1), atom('url ', n4(1)))),
+        atom('stbl', atom('stsd', none(4), n4(1), entry), atom('stts', none(4), n4(1), n4(list.length), n4(each)), extra, atom('stsc', none(4), n4(1), n4(1), n4(list.length), n4(1)), atom('stsz', none(8), n4(list.length), list.flatMap(b => n4(b.length))), atom('stco', none(4), n4(1), n4(offset))))));
+    const index = start => atom('moov', atom('mvhd', none(12), n4(fps), n4(count), n4(65536), n2(256), none(10), matrix, none(24), n4(3)), track(1, 'vide', atom('vmhd', n4(1), none(8)), W, H, 0, count, fps, 1, avc1, keys, pictures, start + size(sound)),
+      sound.length ? track(2, 'soun', atom('smhd', none(8)), 0, 0, 256, Math.floor(sound.length * fps * 1024 / 48000), 48000, 1024, mp4a, [], sound, start) : []);
     const type = atom('ftyp', word('isom'), n4(512), word('isomiso2avc1mp41')), start = type.length + index(0).length + 8;
-    return new Blob([new Uint8Array([...type, ...index(start), ...n4(8 + parts.reduce((t, p) => t + p.b.length, 0)), ...word('mdat')]), ...parts.map(p => p.b)], {type: 'video/mp4'});
+    return new Blob([new Uint8Array([...type, ...index(start), ...n4(8 + size(sound) + size(pictures)), ...word('mdat')]), ...sound, ...pictures], {type: 'video/mp4'});
   }
   // On a phone the finished video waits for a second tap, because sharing has to follow one. Elsewhere it is saved right away.
   let making = 0, busy = false, ready = null;
   function reset() { making++; busy = false; ready = null; clip.textContent = 'Save video'; }
-  clip.hidden = !('VideoEncoder' in window);
+  clip.hidden = !('VideoEncoder' in window); $('sh-music').hidden = clip.hidden || !tune;
+  $('sh-music').addEventListener('click', e => { pick.music = !pick.music; e.currentTarget.setAttribute('aria-pressed', pick.music); reset(); msg.textContent = pick.music ? 'Your video will have music.' : 'Your video will be silent.'; });
   clip.addEventListener('click', async () => {
     if (ready) { try { await navigator.share({files: [ready]}); } catch (e) { if (e.name !== 'AbortError') save(ready, ready.name); } return; }
     if (busy) { reset(); msg.textContent = 'Stopped.'; return; }
-    reset(); const mine = making, name = fileName('mp4'); busy = true; msg.textContent = 'Making the video. Press again to stop.';
+    reset(); const mine = making, name = fileName('mp4'), sound = tune && pick.music ? score(film(pick.look).length, pick.look) : []; busy = true; msg.textContent = 'Making the video. Press again to stop.';
     try {
-      const blob = await movie(film(pick.look), part => { if (mine === making) clip.textContent = `Video ${Math.floor(part * 100)}%`; return mine === making; }); if (!blob || mine !== making) return; reset();
+      const blob = await movie(film(pick.look), sound, part => { if (mine === making) clip.textContent = `Video ${Math.floor(part * 100)}%`; return mine === making; }); if (!blob || mine !== making) return; reset();
       const file = new File([blob], name, {type: 'video/mp4'}); if (matchMedia('(pointer: coarse)').matches && can(file)) { ready = file; clip.textContent = 'Share video'; msg.textContent = 'Your video is ready.'; } else save(file, name);
     } catch { if (mine === making) { reset(); msg.textContent = 'This browser could not make the video.'; } }
   });

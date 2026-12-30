@@ -18,7 +18,7 @@ The last slide is for sharing. Pick a card and a colour, then share it, save it 
   <img src="assets/share-cards.png" alt="Five of the seven share cards: a city with a building for each month, a half-open zipper, a cover, a receipt and a branch graph, with private repository names blacked out" width="100%">
 </p>
 
-Every card also moves, and you can save it as a video:
+Every card also moves, and you can save it as a video with music:
 
 <p align="center">
   <img src="assets/share-motion.webp" alt="Three share cards moving: a city rising month by month as night falls, a zipper being pulled open, and a receipt coming out of a printer" width="75%">
@@ -33,7 +33,7 @@ Every card also moves, and you can save it as a video:
 - **The odd ones:** the most edited file, the most repeated commit message, the biggest pull request.
 - **Work that isn't merged yet:** open pull requests and branches, counted apart from what has landed.
 - **Tokens, if you want them:** the total T3 Code has on record for Claude Code, Codex and Antigravity, from one or more computers.
-- **A card to share:** seven looks in five colours each, in story or post size, as a picture or a short video. Private repository names are blacked out unless you turn them on.
+- **A card to share:** seven looks in five colours each, in story or post size, as a picture or a short video with music. Private repository names are blacked out unless you turn them on.
 - **One file:** a single HTML page with no dependencies. It autoplays, works with taps and arrow keys, fits a phone, and respects reduced motion.
 
 ## Install

@@ -126,9 +126,9 @@ biggest pull request, who reviewed them most, who they reviewed most, their shar
 ## 4. Build the page
 
 Copy `assets/template.html`, replace `{{TITLE}}` (twice), put the slides where `<!--SLIDES-->` is, and
-replace `{{CARD}}` with `card` from `data.json` (see "The share slide"). The template already has the
-styles, the progress bar, autoplay, tap and arrow-key navigation, counters, the share slide, and
-reduced-motion handling. `page.html#7` opens on slide 7.
+replace `{{CARD}}` with `card` from `data.json` (see "The share slide"). Leave `{{MUSIC}}` for the very
+end. The template already has the styles, the progress bar, autoplay, tap and arrow-key navigation,
+counters, the share slide, and reduced-motion handling. `page.html#7` opens on slide 7.
 
 A slide:
 
@@ -180,8 +180,13 @@ slide removes itself.
   under scaffolding, and the languages as the ground. Zipper is open as far as the work is unmerged.
 - Every look moves. The card plays when the slide opens and when a look is picked; tapping it plays it again
   or skips to the end. With reduced motion on, it waits for the tap. The picture is always the finished card.
-- "Save video" makes a silent MP4 of 8 to 14 seconds in the browser, with nothing to install. The button is
-  there only when the browser can encode video.
+- "Save video" makes an MP4 of 8 to 15 seconds in the browser, with nothing to install. The button is there
+  only when the browser can encode video. The video has a short tune that ends as the card comes to rest; the
+  "Music" switch turns it off. The page itself makes no sound.
+- The tune goes in last, when the page is finished and checked:
+  `python3 ~/.claude/skills/github-rewind/scripts/music.py rewind.html`. It adds one line of 330,000 letters, so
+  do not open or print the whole page after that. Without this step the videos are silent and the switch is
+  not there; skip it if they want no music.
 - "Not merged yet" adds or removes the unmerged work, and "Tokens" the token total. Each is there only
   when the data has some.
 - Private repositories are blacked out until the person turns on "Private repo names". Keep the
@@ -208,8 +213,8 @@ the user whether everyone named is fine with it.
 Open the file in a browser and go through every slide at desktop width and at about 390 px: no
 overflowing text, no number cut off in a ranked row, counters end on the right value. On the share slide,
 click through all seven looks, let each play to the end, and check that no private name shows by default.
-Then tell the user where the file is, what period and scope it covers, and anything that was left out or
-could not be read.
+Put the tune in (`scripts/music.py`) and check that the "Music" switch is there. Then tell the user where the
+file is, what period and scope it covers, and anything that was left out or could not be read.
 
 The page holds names and work statistics. Keep it local unless the user says where to publish it. The
 cards are made to be shared, the page is not: its slides name private repositories.
