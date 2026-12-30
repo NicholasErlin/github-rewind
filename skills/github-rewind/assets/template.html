@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-sans,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif)}
+  .wrap{max-width:760px;margin:0 auto}
+  .stage{position:relative;height:620px;border-radius:calc(var(--radius,12px) + 8px);overflow:hidden;background:#0b0a14;color:#fff;user-select:none;-webkit-user-select:none;cursor:pointer;isolation:isolate}
+  .slide{position:absolute;inset:0;padding:64px 34px 58px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+  .slide.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+  .bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+  .blob{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 14s ease-in-out infinite alternate}
+  .blob.b{animation-duration:18s;animation-direction:alternate-reverse}
+  @keyframes drift{from{transform:translate(-12%,-8%) scale(1)}to{transform:translate(14%,12%) scale(1.25)}}
+  .t1 .bg{background:#170b2e}.t1 .a{background:#7c3aed;left:-20%;top:-25%}.t1 .b{background:#ec4899;right:-25%;bottom:-30%}
+  .t2 .bg{background:#04202a}.t2 .a{background:#0891b2;left:-25%;top:-20%}.t2 .b{background:#10b981;right:-25%;bottom:-35%}
+  .t3 .bg{background:#2a1005}.t3 .a{background:#ea580c;left:-20%;bottom:-30%}.t3 .b{background:#e11d48;right:-25%;top:-30%}
+  .t4 .bg{background:#0a1433}.t4 .a{background:#2563eb;right:-20%;top:-25%}.t4 .b{background:#7c3aed;left:-25%;bottom:-35%}
+  .t5 .bg{background:#1d1503}.t5 .a{background:#ca8a04;left:-25%;top:-30%}.t5 .b{background:#ea580c;right:-25%;bottom:-30%}
+  .t6 .bg{background:#052016}.t6 .a{background:#059669;right:-25%;top:-25%}.t6 .b{background:#0d9488;left:-20%;bottom:-35%}
+  .r{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:0s}
+  .on .r{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 110ms + 150ms)}
+  .kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.8;margin:0 0 10px}
+  .big{font-size:clamp(54px,14vw,104px);line-height:.95;font-weight:800;letter-spacing:-.04em;margin:0;font-variant-numeric:tabular-nums}
+  .mid{font-size:clamp(30px,7.4vw,50px);line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:0}
+  .lead{font-size:clamp(17px,3.4vw,22px);line-height:1.3;font-weight:600;margin:10px 0 0;max-width:30ch}
+  .note{font-size:14px;line-height:1.45;opacity:.85;margin:14px 0 0;max-width:52ch}
+  .note b{opacity:1;font-weight:700}
+  .bars{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:22px}
+  .bars i{flex:1;background:rgba(255,255,255,.9);border-radius:4px 4px 0 0;transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.2,.8,.2,1);min-height:2px}
+  .bars i.hi{background:#fde047}
+  .on .bars i{transform:scaleY(1);transition-delay:calc(var(--i) * 35ms + 500ms)}
+  .axis{display:flex;gap:4px;margin-top:6px;font-size:11px;opacity:.7}
+  .axis span{flex:1;text-align:center}
+  .rows{margin-top:18px;display:grid;gap:9px}
+  .row{display:grid;grid-template-columns:132px 1fr 52px;align-items:center;gap:10px;font-size:14px;font-weight:600}
+  .row .tr{height:12px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+  .row .tr i{display:block;height:100%;border-radius:6px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .on .row .tr i{transform:scaleX(var(--w));transition-delay:calc(var(--i) * 90ms + 450ms)}
+  .row .v{text-align:right;font-variant-numeric:tabular-nums}
+  .pm{margin-top:18px;display:grid;gap:11px}
+  .pmr{display:grid;grid-template-columns:150px 1fr 60px;align-items:center;gap:12px}
+  .pmr .nm{font-size:14px;font-weight:700;line-height:1.25}
+  .pmr .nm small{display:block;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;opacity:.92}
+  .pmr .p{color:#86efac}.pmr .m{color:#fca5a5}
+  .pmr .tr{display:grid;gap:3px}
+  .pmr .tr i{display:block;height:7px;border-radius:4px;width:calc(var(--w) * 100%);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .pmr .tr .a{background:#4ade80}.pmr .tr .d{background:#f87171}
+  .on .pmr .tr i{transform:scaleX(1);transition-delay:calc(var(--i) * 90ms + 450ms)}
+  .pmr .v{text-align:right;font-weight:800;font-size:18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+  .cell{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px}
+  .cell .k{font-size:12px;opacity:.8;font-weight:600}
+  .cell .n{font-size:clamp(19px,4.6vw,27px);font-weight:800;letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums}
+  .cell .f{font-size:12px;opacity:.7;margin-top:1px;font-variant-numeric:tabular-nums}
+  .list{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .list li{display:flex;gap:12px;align-items:baseline;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.35}
+  .list .n{font-weight:800;font-size:19px;min-width:84px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .list.aw .n{min-width:108px;font-size:15px}
+  .list small{display:block;opacity:.78;font-size:13px}
+  .prog{position:absolute;left:14px;right:14px;top:14px;display:flex;gap:4px;z-index:5}
+  .prog span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+  .prog i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+  .hud{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:12px;z-index:5;opacity:.85}
+  .hud button{font:inherit;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;cursor:pointer}
+  .hud button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .pop{display:inline-block;animation:none}
+  .on .pop{animation:pop .7s cubic-bezier(.2,1.4,.3,1) .35s both}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+  @media (max-width:480px){.stage{height:640px}.slide{padding:56px 20px 56px}.row{grid-template-columns:104px 1fr 46px;font-size:13px}.grid{grid-template-columns:repeat(2,1fr)}.list .n{min-width:70px}.pmr{grid-template-columns:112px 1fr 52px;gap:9px}.pmr .v{font-size:16px}.list.aw .n{min-width:88px}}
+  @media (prefers-reduced-motion:reduce){.blob{animation:none}.r,.bars i,.row .tr i,.slide{transition:none!important}.on .pop{animation:none}}
+  .share{cursor:default;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:center;gap:0 34px}
+  .share .bg{background:#15131f}
+  .sh-pic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:478px;width:265px;touch-action:pan-y}
+  .sh-pic canvas{display:block;width:auto;height:auto;min-width:0;max-width:100%;max-height:calc(100% - 38px);border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 50px rgba(0,0,0,.5)}
+  .sh-side{min-width:0;display:grid;gap:16px;justify-items:start}
+  .sh-side .kick,.sh-side .mid{margin:0}.sh-side .mid{font-size:clamp(28px,5vw,40px)}
+  .share button{font:inherit;color:#fff;cursor:pointer}
+  .share button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .sh-tints{display:flex;gap:4px;flex:none}
+  .share .sh-tints button{width:28px;height:28px;padding:0;border:0;background:none;display:grid;place-items:center;border-radius:50%}
+  .sh-tints button::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+  .sh-tints [aria-pressed=true]::before{box-shadow:0 0 0 2px #15131f,0 0 0 4px #fff}
+  .sh-looks{display:flex;gap:7px;max-width:100%}
+  .sh-looks button{flex:0 1 52px;min-width:0;display:grid;gap:6px;justify-items:center;padding:0;background:none;border:0;font-size:11px;font-weight:600;white-space:nowrap;opacity:.72}
+  .sh-looks canvas{display:block;width:100%;border-radius:7px;outline:2px solid transparent;outline-offset:2px}
+  .sh-looks [aria-pressed=true]{opacity:1}.sh-looks [aria-pressed=true] canvas{outline-color:#fff}
+  .sh-opts,.sh-acts{display:flex;flex-wrap:wrap;gap:8px}
+  .sh-opts button,.sh-acts button{min-height:36px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24)}
+  .sh-opts [aria-pressed=true]{background:rgba(255,255,255,.26);border-color:#fff}
+  .sh-opts [aria-pressed=true]::before{content:"\2713\00a0"}
+  .sh-acts button{min-height:44px;padding:8px 20px;font-size:15px}
+  .share .sh-acts button:first-child{background:#fff;color:#15131f;border-color:#fff}
+  .sh-msg{margin:0;min-height:1.4em;font-size:13px;line-height:1.4;opacity:.85}
+  .share [hidden]{display:none!important}
+  @media (max-width:640px){
+    .share{grid-template-columns:minmax(0,1fr);gap:8px;justify-items:center}
+    .sh-pic{flex-direction:row;height:226px;width:100%}.sh-pic::before{content:"";flex:0 0 28px}.sh-pic canvas{max-height:100%;max-width:calc(100% - 80px)}.sh-tints{flex-direction:column;gap:4px}
+    .sh-side{width:100%;gap:10px;justify-items:center}
+    .sh-side .kick,.sh-side .mid{display:none}
+    .sh-looks button{flex-basis:42px;gap:4px;font-size:0;align-content:start}.sh-looks [aria-pressed=true]{font-size:11px}.sh-looks{min-height:96px}.sh-opts,.sh-acts{justify-content:center;gap:6px}
+    .sh-opts button{padding:4px 11px;min-height:34px;font-size:12px}.sh-acts button{padding:8px 15px;font-size:14px}
+    .sh-msg{text-align:center}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="{{TITLE}}">
+  <div class="prog" id="prog"></div>
+
+<!--SLIDES-->
+
+  <section class="slide share" id="share"><div class="bg"></div>
+    <div class="sh-pic r"><canvas id="sh-card" role="img"></canvas><div class="sh-tints" id="sh-tints" role="group" aria-label="Card colour"></div></div>
+    <div class="sh-side r" style="--i:1">
+      <p class="kick">Share it</p>
+      <h2 class="mid">Pick your card.</h2>
+      <div class="sh-looks" id="sh-looks" role="group" aria-label="Card design"></div>
+      <div class="sh-opts" role="group" aria-label="What the card shows">
+        <button type="button" id="sh-size">Size: story</button>
+        <button type="button" id="sh-unmerged" aria-pressed="true">Not merged yet</button>
+        <button type="button" id="sh-tokens" aria-pressed="true">Tokens</button>
+        <button type="button" id="sh-names" aria-pressed="false">Private repo names</button>
+      </div>
+      <div class="sh-acts">
+        <button type="button" id="sh-share">Share</button>
+        <button type="button" id="sh-save">Save image</button>
+        <button type="button" id="sh-copy">Copy</button>
+      </div>
+      <p class="sh-msg" id="sh-msg" role="status"></p>
+    </div>
+  </section>
+
+  <div class="hud"><span id="count"></span><span><button id="toggle" type="button" aria-label="Pause">Pause</button></span></div>
+</div>
+</div>
+<script type="application/json" id="card">{{CARD}}</script>
+<script>
+// The share slide: draws the numbers in #card onto a canvas, in one of seven looks, each in five colours. Nothing leaves the page until the person shares it.
+(() => {
+  const $ = id => document.getElementById(id), root = $('share');
+  let card = null;
+  try { card = JSON.parse($('card').textContent); } catch {}
+  if (!root || !card || !card.days) { if (root) root.remove(); return; }  // no numbers, no share slide
+
+  const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', MONO = 'ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace', SERIF = 'Georgia,serif';
+  const pick = {look: 'city', tint: {}, tall: true, unmerged: !!card.unmerged, tokens: !!card.tokens, names: false};
+  const num = x => x.toLocaleString('en-US');
+  const short = x => x >= 999.5e6 ? (x / 1e9).toFixed(1) + 'B' : x >= 999500 ? (x / 1e6).toFixed(2) + 'M' : x >= 1e4 ? Math.round(x / 1e3) + 'K' : num(x);
+  const many = (n, one, more = one + 's') => num(n) + ' ' + (n === 1 ? one : more);
+  const dateAt = i => new Date(Date.parse(card.from + 'T00:00:00Z') + i * 864e5);
+  const say = (d, o) => d.toLocaleDateString('en-US', {timeZone: 'UTC', ...o});
+  const y0 = +card.from.slice(0, 4), y1 = +card.to.slice(0, 4), year = y0 === y1 ? String(y1) : y0 + '\u2013' + String(y1).slice(2);
+
+  const mask = r => ({...r, name: r.private && !pick.names ? null : r.name});
+  function numbers() {
+    const u = pick.unmerged ? card.unmerged : null, all = u ? u.all : card, months = [];
+    let streak = 0, run = 0, best = 0;
+    all.days.forEach((n, i) => {
+      const d = dateAt(i), key = d.toISOString().slice(0, 7);
+      if (!months.length || months.at(-1).key !== key) months.push({key, name: say(d, {month: 'short'}), merged: 0, open: 0, days: []});
+      const m = months.at(-1);
+      m.merged += card.days[i]; m.open += n - card.days[i]; m.days.push([d, n]);
+      run = n ? run + 1 : 0; streak = Math.max(streak, run); if (n > all.days[best]) best = i;
+    });
+    const langs = all.languages || [], code = langs.reduce((t, l) => t + l.added, 0);
+    return {
+      langs: langs.filter(l => l.added / code >= .005).slice(0, 5).map(l => ({name: l.name, share: l.added / code})),
+      open: u, months: months.slice(-12), streak, days: all.days, commits: card.commits + (u ? u.commits : 0), active: all.days.filter(Boolean).length,
+      best: {day: say(dateAt(best), {month: 'short', day: 'numeric'}), n: all.days[best]}, repoCount: all.repoCount, prs: card.prsMerged,
+      tokens: pick.tokens && card.tokens ? short(card.tokens.total) : '',
+      added: card.added + (u ? u.added : 0), removed: card.removed + (u ? u.removed : 0),
+      repos: all.repos.map(mask), lines: (all.lines || []).map(mask),
+      range: say(dateAt(0), {month: 'short', day: 'numeric'}) + ' to ' + say(dateAt(card.days.length - 1), {month: 'short', day: 'numeric'}) + ', ' + y1,
+    };
+  }
+
+  // Text that shrinks to fit `max`. Returns its width.
+  function text(g, s, x, y, size, {w = 400, f = SANS, c, a = 'left', max = 0, ls = 0} = {}) {
+    const set = z => { g.font = `${w} ${z}px ${f}`; if ('letterSpacing' in g) g.letterSpacing = ls * z + 'px'; };
+    set(size); if (max && g.measureText(s).width > max) set(Math.floor(size * max / g.measureText(s).width));
+    if (c) g.fillStyle = c; g.textAlign = a; g.fillText(s, x, y); return g.measureText(s).width;
+  }
+  const box = (g, x, y, w, h, r, c) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+  // A repo's name, or a black-out bar for a private one. The bar's width says nothing about the name.
+  function repo(g, r, i, x, y, size, o) {
+    if (r.name) return text(g, r.name, x, y, size, o);
+    const w = Math.min(size * [6.4, 4.8, 5.6, 4.2, 5.2, 4.6][i % 6], o.max || 1e9);
+    g.globalAlpha = .45; box(g, x, y - size * .76, w, size * .86, size * .14, o.c); g.globalAlpha = 1; return w;
+  }
+
+  const where = m => many(m.open.prs, 'open PR') + (m.open.branches ? ' and ' + many(m.open.branches, 'branch', 'branches') : '');
+  // Lines of code as "+1.2M −340K", side by side.
+  function lines(g, m, x, y, size, {plus, minus, a = 'left', ...o}) {
+    const p = '+' + short(m.added), q = '\u2212' + short(m.removed), both = {w: 800, ls: -.02, ...o}, gap = size * .4;
+    if (a === 'right') { const w = text(g, q, x, y, size, {...both, c: minus, a}); text(g, p, x - w - gap, y, size, {...both, c: plus, a}); }
+    else { const w = text(g, p, x, y, size, {...both, c: plus}); return x + w + gap + text(g, q, x + w + gap, y, size, {...both, c: minus}); }
+  }
+
+  // Five colours for each look. `dot` is the swatch when the background alone would not tell them apart.
+  const TINTS = {
+    cover: {
+      Violet: {bg: '#211742', ink: '#ffffff', soft: '#e3ccff', a: '#b49aff', b: '#ff9fc4', plus: '#9ff3c4', minus: '#ffb4c4', dot: '#7a5bd6'}, Forest: {bg: '#0f2e25', ink: '#ffffff', soft: '#bfe8d0', a: '#4fd39a', b: '#f2d46b', plus: '#a5f5b8', minus: '#ffb9a8', dot: '#1f7a5c'},
+      Ocean: {bg: '#0b2545', ink: '#ffffff', soft: '#bcdcff', a: '#4da3ff', b: '#5ee0d8', plus: '#8ff0cf', minus: '#ffb8c0', dot: '#2f7bd0'}, Ember: {bg: '#401310', ink: '#ffffff', soft: '#ffd2bd', a: '#ff7a45', b: '#ffc24d', plus: '#d3f2a0', minus: '#ffb0b0', dot: '#e2592c'},
+      Paper: {bg: '#f4f0ff', ink: '#1d1438', soft: '#5b4694', a: '#b49aff', b: '#ff9fc4', plus: '#12734a', minus: '#b0304f'}},
+    diff: {
+      Dark: {bg: '#0d1117', ink: '#f0f4f8', dim: '#9aa4af', add: ['#12301f', '#7ee787'], del: ['#3a1518', '#ffa198'], at: ['#10233d', '#79c0ff'], wait: ['#3b2f0b', '#f2cc60']},
+      Light: {bg: '#ffffff', ink: '#1f2328', dim: '#59636e', add: ['#dafbe1', '#116329'], del: ['#ffebe9', '#a40e26'], at: ['#ddf4ff', '#0550ae'], wait: ['#fff1c2', '#7a4b00']},
+      Midnight: {bg: '#0c1a3d', ink: '#eef3ff', dim: '#9fb0d8', add: ['#0e3a4a', '#6ff0d0'], del: ['#43194a', '#ffa3d1'], at: ['#1b3170', '#a3c2ff'], wait: ['#3d3a3a', '#ffd98a'], dot: '#1d3a8a'},
+      Plum: {bg: '#24102f', ink: '#fbefff', dim: '#c0a3cc', add: ['#2b3a35', '#9df0b4'], del: ['#4c1530', '#ffa5b8'], at: ['#3f1f55', '#dcb0ff'], wait: ['#4a3022', '#ffd08a'], dot: '#6d2f8c'},
+      Sepia: {bg: '#f7eeda', ink: '#3a2d1a', dim: '#756344', add: ['#dfe8bf', '#3d5a0c'], del: ['#f6d3c0', '#8f2a12'], at: ['#e3dcc8', '#3f5570'], wait: ['#f5dc9c', '#6d4700'], dot: '#e3c78f'}},
+    calendar: {
+      Green: {bg: '#edf5ee', ink: '#0f2a1e', soft: '#1f6b47', minus: '#b23a2e', ramp: ['#d2e2d7', '#a2d8b2', '#56b980', '#1f8757', '#0b4730'], dot: '#56b980'}, Blue: {bg: '#edf3fc', ink: '#0e2244', soft: '#1f56ad', minus: '#b23a2e', ramp: ['#d3dff2', '#a3c3f3', '#5b94e6', '#2864c4', '#0f3b85'], dot: '#5b94e6'},
+      Rose: {bg: '#fdf0f3', ink: '#3b0f20', soft: '#a3244e', minus: '#6b4a55', ramp: ['#f3d9e0', '#f4adc0', '#e56b8c', '#c03060', '#7b1239'], dot: '#e56b8c'}, Amber: {bg: '#fdf5e6', ink: '#3a2606', soft: '#8a5406', minus: '#a8321f', ramp: ['#f1e3c6', '#f3cb7c', '#e5a32f', '#b9740f', '#704205'], dot: '#e5a32f'},
+      Night: {bg: '#0d1711', ink: '#eaf6ee', soft: '#7fe0a3', minus: '#ff9d8f', ramp: ['#1f2d25', '#1d5236', '#2b8652', '#46bf78', '#a6f5c2']}},
+    receipt: {Coral: {bg: '#f0643f'}, Green: {bg: '#2f8f6b'}, Blue: {bg: '#3b63e0'}, Yellow: {bg: '#f4c430'}, Black: {bg: '#26221d'}},
+    branches: {
+      Navy: {bg: '#0b1538', ink: '#ffffff', soft: '#8fb0ff', sun: '#ffd166', plus: '#7ee7b0', minus: '#ff9d9d', dot: '#2b4bb0'}, Lime: {bg: '#101210', ink: '#ffffff', soft: '#aab5a5', sun: '#c8f751', plus: '#c8f751', minus: '#ff9d9d', dot: '#c8f751'},
+      Plum: {bg: '#2a0f2e', ink: '#ffffff', soft: '#e0a9e6', sun: '#ffd166', plus: '#9df0b4', minus: '#ff9fb4', dot: '#a03fae'}, Pine: {bg: '#0c2a24', ink: '#ffffff', soft: '#8fd6bf', sun: '#ffb86b', plus: '#a5f5b8', minus: '#ffa99a', dot: '#1f7a66'},
+      Light: {bg: '#f3f5fb', ink: '#131a33', soft: '#3d5bbf', sun: '#b45309', plus: '#157347', minus: '#b3261e'}},
+    city: {
+      Night: {sky: ['#0a1030', '#34428a'], ink: '#ffffff', soft: '#c3cdf6', plus: '#8ff0b8', minus: '#ffb0b8', sun: '#f6ecc9', wall: '#101638', lit: '#ffd76a', dim: '#2f3a78', site: '#ff9f5a', road: '#070b22', ground: ['#4a386f', '#5b3f70', '#6f4768', '#4a3350'], dot: '#34428a'},
+      Dusk: {sky: ['#3b1c5a', '#d9614a'], ink: '#ffffff', soft: '#ffe0d2', plus: '#c5f5b4', minus: '#ffc4c4', sun: '#ffc86b', wall: '#2a1236', lit: '#ffe08a', dim: '#5b3566', site: '#ffd23f', road: '#1c0b26', ground: ['#7a2f4a', '#672846', '#54213f', '#421b38'], dot: '#e06a4e'},
+      Day: {sky: ['#93d2ff', '#e8f7ff'], ink: '#0d2540', soft: '#24486d', plus: '#0b6b43', minus: '#a8261f', sun: '#ffd23f', wall: '#2c4a73', lit: '#ffe27a', dim: '#55779f', site: '#c2410c', road: '#37424e', ground: ['#a0653b', '#8c5732', '#784a2a', '#643d22'], dot: '#93d2ff'},
+      Mint: {sky: ['#cdf3df', '#f5fff9'], ink: '#0e3325', soft: '#2b6650', plus: '#0b6b43', minus: '#a8261f', sun: '#ffab87', wall: '#1f6b50', lit: '#fff3a8', dim: '#4a967a', site: '#c0392b', road: '#0f3327', ground: ['#2a8462', '#237257', '#1d614a', '#174f3d'], dot: '#7fdcb1'},
+      Ink: {sky: ['#ffffff', '#e6e6ea'], ink: '#111113', soft: '#55555c', plus: '#111113', minus: '#6a6a72', sun: '#d6d6dc', wall: '#111113', lit: '#ffffff', dim: '#48484f', site: '#d62f32', road: '#000000', ground: ['#44444a', '#38383d', '#2c2c31', '#202024'], dot: '#ffffff'}},
+    zipper: {
+      Workwear: {bg: '#101a27', lining: '#0a111a', left: '#15584d', right: '#713947', plus: '#b5f5ce', minus: '#ffd0c5', ink: '#fff5da', sun: '#ffd166', metal: '#d7dfdf', shade: '#657786', stitch: '#e6d6ad77', dot: '#15584d'},
+      Denim: {bg: '#0e1830', lining: '#080e1e', left: '#2a5190', right: '#1d3a6b', plus: '#b8f3dc', minus: '#ffd0c5', ink: '#f3f6ff', sun: '#ffbe5c', metal: '#ecc98a', shade: '#946b34', stitch: '#ffbe5c88', dot: '#2a5190'},
+      Varsity: {bg: '#1a1216', lining: '#0d080a', left: '#97263a', right: '#30303c', plus: '#ffe9c4', minus: '#e3e3ef', ink: '#fff5e6', sun: '#ffd166', metal: '#e4e4e8', shade: '#77777f', stitch: '#ffffff66', dot: '#97263a'},
+      Olive: {bg: '#171b11', lining: '#0c0f08', left: '#56672f', right: '#39472a', plus: '#eaffc4', minus: '#ffd8c4', ink: '#f8f5e4', sun: '#ffc45c', metal: '#dccb95', shade: '#7d6a38', stitch: '#f8f5e466', dot: '#7a8f45'},
+      Canvas: {bg: '#f3ead8', lining: '#3a332a', left: '#e0c69d', right: '#c5d0bd', plus: '#14573a', minus: '#8e2b22', ink: '#2a2118', sun: '#a04a00', metal: '#a9b2b8', shade: '#566067', stitch: '#7a624299', dot: '#e0c69d'}},
+  };
+  const tint = look => pick.tint[look] || Object.keys(TINTS[look])[0];
+
+  const LOOKS = {
+    // The year as a city. A building for each month, taller for more commits (by square root, so quiet months still show), with a window for each of its days.
+    city: ['City', (g, W, H, m, c, go) => {
+      const S = H > 1500, P = 72, street = S ? 1440 : 1015, road = S ? 60 : 50, peak = S ? 750 : 575, low = S ? 206 : 166, fy = low / 11.3, u = m.open;
+      const sky = g.createLinearGradient(0, 0, 0, street); sky.addColorStop(0, c.sky[0]); sky.addColorStop(1, c.sky[1]); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+      const disc = (r, a) => { g.globalAlpha = a; g.fillStyle = c.sun; g.beginPath(); g.arc(W - (S ? 190 : 160), S ? 185 : 130, r, 0, 7); g.fill(); g.globalAlpha = 1; }; disc(S ? 130 : 92, .14); disc(S ? 98 : 70, 1);
+      const y = S ? [112, 270, 376, 462, 526, 578] : [82, 195, 276, 344, 396, 440];
+      text(g, card.name, P, y[0], 42, {w: 700, c: c.soft, max: 620}); text(g, year, P - 6, y[1], S ? 190 : 138, {w: 800, c: c.ink, ls: -.05, max: 620});
+      text(g, many(m.commits, 'commit'), P - 2, y[2], S ? 88 : 68, {w: 800, c: c.ink, ls: -.035, max: 640});
+      const dw = text(g, many(m.active, 'active day'), W - P, y[2], S ? 38 : 34, {c: c.soft, a: 'right', max: 260}); box(g, W - P - dw - 40, y[2] - 28, 28, 32, 3, c.wall); box(g, W - P - dw - 34, y[2] - 21, 16, 18, 2, c.lit);
+      text(g, 'lines of code', lines(g, m, P, y[3], S ? 62 : 50, {plus: c.plus, minus: c.minus}) + 18, y[3], S ? 38 : 34, {c: c.soft, max: 300});
+      if (u && u.commits) {
+        text(g, `${many(u.commits, 'commit')} still under construction`, P, y[4], S ? 46 : 40, {w: 700, c: c.site, max: W - 2 * P}); text(g, `+${short(u.added)} \u2212${short(u.removed)} lines not merged yet`, P, y[5], S ? 38 : 34, {c: c.soft, max: W - 2 * P});
+      } else text(g, `${many(m.prs, 'pull request')} merged in ${many(m.repoCount, 'repo')}`, P, y[4], S ? 40 : 36, {c: c.soft, max: W - 2 * P});
+      if (m.tokens) text(g, m.tokens + ' tokens', u && u.commits ? W - P : P, y[5], S ? 38 : 34, {c: c.soft, a: u && u.commits ? 'right' : 'left', max: 300});
+      const n = m.months.length, slot = (W - 2 * P) / n, w = Math.min(slot - 12, 150), all = o => o.merged + o.open, most = Math.max(...m.months.map(all), 1), left = i => P + i * slot + (slot - w) / 2;
+      const tops = m.months.map(o => street - (all(o) ? low + (street - peak - low) * Math.sqrt(all(o) / most) : 0));
+      let seen = 0; const lit = go * m.days.length;
+      m.months.forEach((o, i) => {
+        const x = left(i), top = tops[i], h = street - top, up = h * o.open / Math.max(1, all(o)), roof = top + up, fx = (w - 12) / 3;
+        if (h) {
+          if (roof < street) { g.fillStyle = c.wall; g.fillRect(x, roof, w, street - roof); if (up < 1) g.fillRect(x - 4, roof - 6, w + 8, 10); }
+          for (let q = street - low - fy * .5; q > top + 14; q -= fy) box(g, x + 9, q, w - 18, 4, 2, q > roof + 6 ? c.dim : c.site + '55');  // plain floors above the days
+          if (up > 0) {  // the part still under scaffolding
+            g.save(); g.beginPath(); g.rect(x, top, w, Math.max(up, 7)); g.clip(); g.fillStyle = c.site + '40'; g.fillRect(x, top, w, up); g.strokeStyle = c.site; g.lineWidth = 7; g.strokeRect(x + 3, top + 3, w - 6, up + 6);
+            g.lineWidth = 5; for (let q = top; q < roof; q += 56) { g.beginPath(); g.moveTo(x, q); g.lineTo(x + w, q + 56); g.moveTo(x, q + 56); g.lineTo(x + w, q + 56); g.stroke(); } g.restore();
+          }
+          o.days.forEach(([, v], k) => box(g, x + 6 + (k % 3) * fx + (fx - 14) / 2, street - (Math.floor(k / 3) + 1) * fy - 4, 14, fy - 6, 2, v && seen + k < lit ? c.lit : c.dim));
+          text(g, num(all(o)), x + w / 2, top - 16, 30, {w: 700, c: c.ink, a: 'center', max: slot - 12});
+        }
+        seen += o.days.length;
+      });
+      if (u && u.commits) {  // a crane beside the month with the most unmerged work, its hook over the gap next door
+        const i = m.months.reduce((b, o, k) => o.open > m.months[b].open ? k : b, 0), way = i < 3 ? 1 : -1, cx = P + (i + (way < 0 ? 1 : 0)) * slot + (way < 0 && i === n - 1 ? 8 : 0), near = tops.filter((_, k) => (k - i) * way >= -1 && (k - i) * way <= 2), cy = Math.min(...near) - (S ? 112 : 92), far = cx + way * slot * 2.5, hook = cx + way * slot * 2;
+        g.strokeStyle = c.site; g.lineWidth = 7; g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, street - 4); g.lineTo(cx, cy - 34); g.lineTo(far, cy); g.lineTo(cx - way * 38, cy); g.lineTo(cx, cy - 34); g.stroke();
+        const drop = cy + 12 + (Math.min(...near.slice(way < 0 ? -4 : 0)) - 66 - cy) * go; g.lineWidth = 4; g.beginPath(); g.moveTo(hook, cy); g.lineTo(hook, drop); g.arc(hook - 7, drop, 7, 0, Math.PI * .95); g.stroke(); g.lineCap = 'butt';
+      }
+      g.fillStyle = c.road; g.fillRect(0, street, W, H - street); m.months.forEach((o, i) => text(g, o.name, P + (i + .5) * slot, street + road / 2 + 11, 31, {w: 600, c: '#ffffff', a: 'center', max: slot - 6}));
+      // The languages are the rock it stands on: thicker for more lines.
+      const rock = m.langs.slice(0, 3), rest = 1 - rock.reduce((t, l) => t + l.share, 0); if (rock.length && rest >= .005) rock.push({name: 'Other', share: rest});
+      if (!rock.length) return text(g, `${many(m.prs, 'pull request')} merged in ${many(m.repoCount, 'repo')}`, P, street + road + 80, 38, {c: '#ffffff', max: W - 2 * P});
+      const ground = street + road, head = S ? 62 : 50, least = S ? 68 : 52, spare = H - ground - head - least * rock.length - (S ? 24 : 10); let gy = ground;
+      rock.forEach((l, i) => {
+        const h = least + spare * l.share + (i ? 0 : head), bend = i ? (i % 2 ? 9 : -9) : 0, by = gy + (i ? 0 : head) + (h - (i ? 0 : head)) / 2 + 13;
+        g.fillStyle = c.ground[i]; g.beginPath(); g.moveTo(0, gy - bend); g.bezierCurveTo(W * .3, gy + bend * 1.6, W * .62, gy - bend * 1.8, W, gy + bend); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+        if (!i) text(g, 'Languages by lines added', P, gy + (S ? 48 : 40), 32, {c: '#ffffffd0'});
+        text(g, l.name, P, by, 38, {w: 700, c: '#ffffff', max: 640}); text(g, (l.name === 'Other' ? 100 - rock.slice(0, -1).reduce((t, r) => t + Math.round(r.share * 100), 0) : Math.round(l.share * 100)) + '%', W - P, by, 38, {w: 700, c: '#ffffff', a: 'right'}); gy += h;
+      });
+    }],
+    // Merged work is zipped up. The open part is the share of commits not merged yet.
+    zipper: ['Zipper', (g, W, H, m, c, go) => {
+      const S = H > 1500, mid = W / 2, u = m.open, top = S ? 680 : 455, end = S ? 1610 : 1105, share = u ? u.commits / Math.max(1, m.commits) : 0, open = share + (1 - go) * (.94 - share), at = top + (end - top) * open + (open ? 0 : 6), pitch = 26, wide = Math.min(150, (at - top) * 1.5);
+      const line = (s, y, size, o = {}) => text(g, s, mid, y, size, {c: c.ink, a: 'center', max: W - 144, ...o});
+      g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
+      const y = S ? [122, 306, 414, 518, 588, 1712, 1786] : [80, 200, 280, 348, 402, 1196, 1258];
+      text(g, card.name, 72, y[0], 40, {w: 700, c: c.ink, max: 560}); text(g, 'GitHub Rewind', W - 72, y[0], 40, {c: c.ink, a: 'right'});
+      line(year, y[1], S ? 180 : 134, {w: 800, ls: -.05}); line(many(m.commits, 'commit'), y[2], S ? 80 : 62, {w: 800, ls: -.035});
+      if (u) { line(u.commits ? num(u.commits) + ' not merged yet' : 'All of them merged', y[3], S ? 56 : 46, {w: 700, c: c.sun}); if (u.commits) line(`+${short(u.added)} \u2212${short(u.removed)} lines waiting`, y[4], S ? 38 : 34); }
+      else line(`Longest streak: ${many(m.streak, 'day')}`, y[3], S ? 46 : 40, {c: c.sun});
+      // the two halves of the jacket, curving apart above the slider
+      const edge = q => q >= at ? 0 : wide * Math.pow((at - q) / Math.max(1, at - top), 1.35), points = []; for (let q = top; q < at; q += 6) points.push([edge(q), q]); points.push([0, at]);
+      g.fillStyle = c.lining; g.fillRect(mid - wide - 40, top, 2 * wide + 80, at - top + 4);
+      for (const [side, cloth] of [[-1, c.left], [1, c.right]]) {
+        const out = side < 0 ? 0 : W, shape = off => { g.beginPath(); points.forEach(([d, q], i) => g[i ? 'lineTo' : 'moveTo'](mid + side * (d + off), q)); g.lineTo(mid + side * off, end); };
+        shape(0); g.lineTo(out, end); g.lineTo(out, top); g.closePath(); g.fillStyle = cloth; g.fill();
+        g.lineWidth = 58; g.strokeStyle = '#00000038'; g.save(); g.clip(); shape(29); g.stroke(); g.restore();
+        g.strokeStyle = c.stitch; g.lineWidth = 4; g.setLineDash([16, 11]); shape(78); g.stroke(); shape(94); g.stroke();
+        for (const off of [30, 48]) { g.beginPath(); g.moveTo(Math.abs(out - off), top); g.lineTo(Math.abs(out - off), end); g.stroke(); } g.beginPath(); g.moveTo(mid + side * 100, end - 34); g.lineTo(out, end - 34); g.stroke(); g.setLineDash([]);
+      }
+      const tooth = (x, q, turn) => { g.save(); g.translate(x, q); g.rotate(turn); box(g, -24, -10, 48, 20, 6, c.shade); box(g, -24, -10, 48, 15, 6, c.metal); g.restore(); };
+      for (const side of [-1, 1]) for (let q = end - 20 - (side > 0 ? pitch / 2 : 0); q > top + 16; q -= pitch) { const d = edge(q); tooth(mid + side * (d + 18), q, side * Math.atan2(edge(q - 6) - edge(q + 6), 12)); }
+      box(g, mid - 54, end - 16, 108, 30, 8, c.shade); box(g, mid - 54, end - 16, 108, 22, 8, c.metal);
+      // the slider and its pull
+      g.save(); g.translate(mid, at + 46); g.shadowColor = '#00000066'; g.shadowBlur = 22; g.shadowOffsetY = 8;
+      g.fillStyle = c.shade; g.beginPath(); g.moveTo(-61, -44); g.quadraticCurveTo(0, -78, 61, -44); g.lineTo(46, 52); g.quadraticCurveTo(0, 74, -46, 52); g.closePath(); g.fill(); g.shadowColor = 'transparent';
+      g.fillStyle = c.metal; g.beginPath(); g.moveTo(-55, -42); g.quadraticCurveTo(0, -71, 55, -42); g.lineTo(41, 42); g.quadraticCurveTo(0, 60, -41, 42); g.closePath(); g.fill();
+      g.shadowColor = '#00000066'; g.beginPath(); g.roundRect(-40, 8, 80, 160, 26); g.roundRect(-18, 84, 36, 58, 14); g.fillStyle = c.shade; g.fill('evenodd'); g.shadowColor = 'transparent'; g.beginPath(); g.roundRect(-34, 13, 68, 146, 22); g.roundRect(-23, 79, 46, 68, 17); g.fillStyle = c.metal; g.fill('evenodd');
+      box(g, -13, -30, 26, 62, 13, c.shade); box(g, -8, -26, 16, 50, 8, c.metal); g.restore();
+      const ny = S ? 1236 : 842; [['+' + short(m.added), 'lines added', 247, c.plus], ['\u2212' + short(m.removed), 'lines removed', W - 247, c.minus]].forEach(([n, k, x, tone]) => { text(g, n, x, ny, 112, {w: 800, c: tone, a: 'center', ls: -.045, max: 340}); text(g, k, x, ny + 58, 40, {w: 600, c: tone, a: 'center', max: 340}); });
+      line(many(m.prs, 'pull request') + ' merged', y[5], S ? 50 : 44, {w: 700}); line(`${many(m.repoCount, 'repo')}, ${many(m.active, 'active day')}${m.tokens && `, ${m.tokens} tokens`}`, y[6], S ? 40 : 36);
+    }],
+    cover: ['Cover', (g, W, H, m, c) => {
+      const S = H > 1500, P = 84;
+      g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
+      const petal = (x, y, r, tint) => { g.save(); g.translate(x, y); g.rotate(-34 * Math.PI / 180); g.globalAlpha = .3; box(g, -r, -r, 2 * r, 2 * r, [r * .16, r, r, r], tint); g.restore(); };
+      petal(W * 1.0, S ? 250 : 130, S ? 330 : 270, c.a); petal(W * .98, H * .97, S ? 380 : 300, c.b);
+      const y = S ? [140, 400, 498, 800, 892, 944, 1072, 1508] : [104, 270, 342, 556, 630, 676, 776, 1122];
+      text(g, card.name, P, y[0], 42, {w: 700, c: c.soft, max: W - 2 * P});
+      text(g, year, P - 8, y[1], S ? 300 : 210, {w: 800, c: c.ink, ls: -.05, max: W - 2 * P});
+      text(g, 'GitHub Rewind', P, y[2], S ? 92 : 70, {f: SERIF, c: c.soft});
+      text(g, num(m.commits), P - 6, y[3], S ? 260 : 190, {w: 800, c: c.ink, ls: -.05, max: W - 2 * P});
+      text(g, 'commits', P, y[4], 52, {w: 700, c: c.ink});
+      if (m.open) text(g, `${num(m.open.commits)} of them not merged yet`, P, y[5], 38, {c: c.soft, max: 450});
+      if (m.tokens) text(g, m.tokens + ' tokens', P + (m.open ? 470 : 0), y[5], 38, {c: c.soft, max: 430});
+      [['+' + short(m.added), 'lines of code added', c.plus], ['\u2212' + short(m.removed), 'lines removed', c.minus], [num(m.active), 'active days'], [num(m.prs), 'pull requests merged'],
+        ...(S ? [[num(m.repoCount), m.repoCount === 1 ? 'repo' : 'repos'], [m.best.day, `busiest day, ${num(m.best.n)}`]] : [])].forEach(([n, k, tint = c.ink], i) => {
+        const x = P + (i % 2) * 470, yy = y[6] + (i >> 1) * (S ? 138 : 122);
+        text(g, n, x, yy, i < 2 ? S ? 88 : 76 : S ? 72 : 62, {w: 800, c: tint, ls: -.03, max: 430}); text(g, k, x, yy + 44, 34, {c: c.soft, max: 430});
+      });
+      m.repos.slice(0, S ? 5 : 3).forEach((r, i) => {
+        const yy = y[7] + i * (S ? 72 : 66);
+        text(g, num(r.commits), P, yy, 44, {w: 800, c: c.ink}); repo(g, r, i, P + 170, yy, 44, {w: 600, c: c.ink, max: W - 2 * P - 170});
+      });
+    }],
+    receipt: ['Receipt', (g, W, H, m, c) => {
+      const S = H > 1500, x0 = 110, x1 = W - 110, y0r = S ? 110 : 60, y1r = H - y0r, L = x0 + 64, R = x1 - 64, ink = '#1f1b16', z = S ? 40 : 34, step = S ? 64 : 50;
+      g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#fffdf5'; g.beginPath(); g.moveTo(x0, y0r);
+      const teeth = 30, tw = (x1 - x0) / teeth;
+      for (let i = 0; i < teeth; i++) { g.lineTo(x0 + (i + .5) * tw, y0r - 16); g.lineTo(x0 + (i + 1) * tw, y0r); }
+      g.lineTo(x1, y1r); for (let i = teeth; i > 0; i--) { g.lineTo(x0 + (i - .5) * tw, y1r + 16); g.lineTo(x0 + (i - 1) * tw, y1r); }
+      g.fill();
+      const mid = (s, y, size, o = {}) => text(g, s, W / 2, y, size, {f: MONO, c: ink, a: 'center', max: R - L, ...o});
+      const rule = y => { g.strokeStyle = ink; g.lineWidth = 3; g.setLineDash([12, 10]); g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.setLineDash([]); };
+      const pair = (a, b, y, size = z, w = 500) => { const n = text(g, b, R, y, size, {f: MONO, c: ink, a: 'right', w}); if (typeof a === 'string') text(g, a, L, y, size, {f: MONO, c: ink, w, max: R - L - n - 24}); return n; };
+      let y = y0r + (S ? 120 : 84);
+      mid('GITHUB REWIND', y, S ? 68 : 58, {w: 800}); y += S ? 70 : 50; mid(card.name, y, z, {w: 700}); y += S ? 56 : 44; mid(m.range, y, z - 4); y += S ? 52 : 34; rule(y);
+      const top = m.repos.slice(0, S ? 5 : 3), rest = m.commits - top.reduce((t, r) => t + r.commits, 0);
+      y += step + 4;
+      top.forEach((r, i) => { const n = pair(null, num(r.commits), y); repo(g, r, i, L, y, z, {f: MONO, c: ink, w: 500, max: R - L - n - 24}); y += step; });
+      if (rest > 0) { pair(many(m.repoCount - top.length, 'other repo'), num(rest), y); y += step; }
+      y -= step * .45; rule(y); y += step + 4;
+      if (m.open) { pair('Merged', num(m.commits - m.open.commits), y); y += step; pair('Not merged yet', num(m.open.commits), y); y += step; }
+      y += S ? 22 : 12; pair('COMMITS', num(m.commits), y, S ? 72 : 58, 800); y += step * .62; rule(y); y += step + 4;
+      for (const [a, b] of [['Lines added', '+' + short(m.added)], ['Lines removed', '\u2212' + short(m.removed)], ['Pull requests merged', num(m.prs)], ['Active days', num(m.active)], ...(m.tokens ? [['Tokens', m.tokens]] : [])]) { pair(a, b, y); y += step; }
+      const foot = y1r - (S ? 60 : 38), bars = []; for (let i = 0; i < m.days.length; i += 7) bars.push(m.days.slice(i, i + 7).reduce((a, b) => a + b, 0));
+      const h = Math.min(S ? 210 : 120, foot - 50 - y), unit = (R - L) / (bars.length * 8), big = Math.max(...bars, 1);  // the bar code is the year: one bar a week, thicker for more commits
+      if (h > 40) bars.forEach((b, i) => { g.fillStyle = ink; g.fillRect(L + i * unit * 8, foot - 50 - h, unit * (1 + 5.5 * Math.sqrt(b / big)), h); });
+      mid('See you in ' + (y1 + 1), foot, z - 2, {w: 700});
+    }],
+    calendar: ['Calendar', (g, W, H, m, c) => {
+      const S = H > 1500, P = 80, {ink, ramp} = c;
+      g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
+      text(g, card.name, P, S ? 150 : 110, 42, {w: 700, c: c.soft, max: W - 2 * P});
+      const wide = text(g, year, P - 6, S ? 330 : 256, S ? 200 : 160, {w: 800, c: ink, ls: -.05});
+      text(g, many(m.commits, 'commit'), P, S ? 416 : 326, S ? 60 : 50, {w: 800, c: ink, ls: -.02, max: W - 2 * P});
+      lines(g, m, W - P, S ? 268 : 196, S ? 54 : 46, {plus: c.soft, minus: c.minus, a: 'right'}); text(g, 'lines of code', W - P, S ? 318 : 242, 36, {c: ink, a: 'right', max: W - 2 * P - wide});
+      if (m.open) text(g, `${num(m.open.commits)} not merged yet`, W - P, S ? 412 : 322, 36, {c: c.soft, a: 'right', max: 400});
+      const some = m.days.filter(Boolean).sort((a, b) => a - b), cut = [.25, .5, .8].map(q => some[Math.floor(q * (some.length - 1))] || 0);
+      const cols = S ? 3 : 4, gap = S ? 48 : 32, cw = (W - 2 * P - gap * (cols - 1)) / cols, d = cw / 7, high = 50 + 6 * d + (S ? 24 : 12), top = S ? 520 : 412;
+      m.months.forEach((mo, i) => {
+        const x = P + (i % cols) * (cw + gap), y = top + Math.floor(i / cols) * high; text(g, mo.name, x, y, 32, {w: 700, c: ink});
+        const lead = (new Date(mo.key + '-01T00:00:00Z').getUTCDay() + 6) % 7;
+        for (const [day, n] of mo.days) {
+          const at = lead + day.getUTCDate() - 1;
+          box(g, x + (at % 7) * d, y + 18 + Math.floor(at / 7) * d, d - 4, d - 4, 6, ramp[!n ? 0 : 1 + cut.filter(q => n > q).length]);
+        }
+      });
+      text(g, `Busiest day: ${m.best.day}, ${many(m.best.n, 'commit')}`, P, H - (S ? 128 : 100), 38, {w: 700, c: ink, max: W - 2 * P});
+      text(g, `${many(m.active, 'active day')}, longest run ${m.streak}${m.tokens && `, ${m.tokens} tokens`}`, P, H - (S ? 74 : 50), 38, {c: ink, max: W - 2 * P});
+    }],
+    branches: ['Branches', (g, W, H, m, c) => {
+      const S = H > 1500, P = 80, sun = c.sun, sky = c.soft, trunk = 252, tip = 660;
+      g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
+      text(g, card.name, P, S ? 146 : 100, 42, {w: 700, c: sky, max: W - 2 * P});
+      text(g, year, P - 6, S ? 320 : 226, S ? 190 : 134, {w: 800, c: c.ink, ls: -.05});
+      text(g, many(m.commits, 'commit'), W - P, S ? 250 : 166, S ? 66 : 54, {w: 800, c: c.ink, a: 'right', ls: -.03, max: 480});
+      const lw = text(g, 'lines', W - P, S ? 316 : 222, S ? 42 : 38, {c: sky, a: 'right'}); lines(g, m, W - P - lw - 16, S ? 316 : 222, S ? 48 : 42, {plus: c.plus, minus: c.minus, a: 'right'});
+      if (m.tokens) text(g, m.tokens + ' tokens', W - P, S ? 372 : 270, S ? 40 : 36, {c: sky, a: 'right', max: 480});
+      const list = [...m.months].reverse(), top = S ? 430 : 300, bottom = H - (S ? 190 : 130), row = (bottom - top) / list.length, most = Math.max(...list.map(x => x.merged), 1);
+      const at = i => top + row * (i + .42);
+      g.lineWidth = 10; g.lineCap = 'round'; g.strokeStyle = sky; g.beginPath(); g.moveTo(trunk, at(0)); g.lineTo(trunk, bottom); g.stroke();
+      list.forEach((mo, i) => {
+        const y = at(i), low = y + row * .5;
+        if (mo.open) {
+          g.strokeStyle = sun; g.lineWidth = 6; g.setLineDash([2, 14]); g.beginPath(); g.moveTo(trunk, low); g.lineTo(tip - 150, low); g.bezierCurveTo(tip - 70, low, tip - 90, y, tip - 18, y); g.stroke(); g.setLineDash([]);
+          g.beginPath(); g.arc(tip, y, 15, 0, 7); g.stroke(); text(g, num(mo.open), tip + 40, y + 15, S ? 46 : 40, {w: 800, c: sun, max: W - P - tip - 40});
+        }
+        const r = mo.merged ? 9 + Math.sqrt(mo.merged / most) * (row * .4 - 9) : 7;
+        g.fillStyle = c.bg; g.beginPath(); g.arc(trunk, y, r + 7, 0, 7); g.fill(); g.fillStyle = mo.merged ? c.ink : sky; g.beginPath(); g.arc(trunk, y, r, 0, 7); g.fill();
+        text(g, mo.name, P, y + 13, 38, {w: 600, c: sky}); text(g, num(mo.merged), trunk + row * .4 + 30, y + 16, S ? 46 : 40, {w: 800, c: c.ink});
+      });
+      const fy = H - (S ? 104 : 62);
+      g.fillStyle = c.ink; g.beginPath(); g.arc(P + 14, fy - 12, 14, 0, 7); g.fill(); const w = text(g, 'Merged', P + 44, fy, 36, {c: c.ink});
+      if (m.open) { const x = P + 44 + w + 60; g.strokeStyle = sun; g.lineWidth = 6; g.beginPath(); g.arc(x, fy - 12, 13, 0, 7); g.stroke(); text(g, `Not merged yet: ${num(m.open.commits)}, in ${where(m)}`, x + 30, fy, 36, {c: sun, max: W - P - x - 30}); }
+    }],
+    diff: ['Diff', (g, W, H, m, c) => {
+      const S = H > 1500, lh = S ? 80 : 62, fs = S ? 44 : 38, gut = 96, line = {f: MONO, max: W - gut - 90};
+      g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
+      const top = m.lines.slice(0, S ? 5 : 3), size = r => r.added + r.removed, most = Math.max(...top.map(size), 1);
+      const rows = [['h', `diff --git a/${y0 - 1} b/${year}`], ...(S ? [['m', `--- a/${y0 - 1}`], ['m', `+++ b/${year}`]] : []), ['@', `@@ -0,0 +1,${m.commits} @@ ${card.name}`],
+        ['+', many(m.commits, 'commit'), 1.9], ['+', many(m.active, 'active day')], ['+', many(m.prs, 'pull request') + ' merged'], ['+', many(m.repoCount, 'repo')],
+        ['+', short(m.added) + ' lines of code'], ['-', short(m.removed) + ' lines of code'], ...(m.tokens ? [['+', m.tokens + ' tokens']] : []),
+        ...(m.open ? [['<', '<<<<<<< not merged yet'], ['!', many(m.open.commits, 'commit')], ['!', many(m.open.prs, 'open pull request')], ['<', '>>>>>>> ' + (y1 + 1)]] : []),
+        [' ', ''], ...top.map((r, i) => ['r', r, 1, i])];
+      const paint = {'+': c.add, '-': c.del, '@': c.at, '<': c.wait, '!': [c.wait[0] + '99', c.wait[1]], h: [null, c.ink], m: [null, c.dim], ' ': [null, c.ink], r: [null, c.ink]};
+      const tall = rows.reduce((t, r) => t + lh * (r[2] || 1), 0); let y = Math.max(40, (H - tall) / 2), no = 0;
+      for (const [k, s, z = 1, i] of rows) {
+        const [bg, ink] = paint[k], h = lh * z, base = y + h / 2 + fs * z * .34;
+        if (bg) { g.fillStyle = bg; g.fillRect(0, y, W, h + 1); }
+        if ('+-!'.includes(k)) text(g, String(++no), gut - 26, y + h / 2 + 10, 28, {f: MONO, c: ink, a: 'right'});
+        if (k === '+' || k === '-') text(g, k, gut, base, fs, {f: MONO, c: ink, w: 700});
+        if (k === 'r') {
+          repo(g, s, i, gut, base, fs * .92, {...line, w: 600, c: ink, max: 400});
+          text(g, short(size(s)), gut + 540, base, fs * .92, {f: MONO, c: c.dim, a: 'right'});
+          const all = Math.max(1, Math.round(size(s) / most * 13)), less = Math.min(all - 1, Math.round(all * s.removed / Math.max(1, size(s)))), stat = {f: MONO, w: 700};
+          const at = gut + 566 + text(g, '+'.repeat(all - less), gut + 566, base, fs * .92, {...stat, c: c.add[1]}); if (less) text(g, '-'.repeat(less), at, base, fs * .92, {...stat, c: c.del[1]});
+        } else text(g, s, '+-!'.includes(k) ? gut + 46 : k === '<' || k === '@' || k === 'h' || k === 'm' ? 40 : gut, base, fs * z, {...line, c: ink, w: z > 1 || k === 'h' ? 700 : 500, max: W - ('+-!'.includes(k) ? gut + 90 : 80)});
+        y += h;
+      }
+    }],
+  };
+
+  function draw(canvas, look, scale, go = 1) {
+    const W = 1080, H = pick.tall ? 1920 : 1350, g = canvas.getContext('2d');
+    canvas.width = W * scale; canvas.height = H * scale; g.scale(scale, scale); LOOKS[look][1](g, W, H, numbers(), TINTS[look][tint(look)], go);
+  }
+  const main = $('sh-card'), msg = $('sh-msg');
+  let image = null;  // made ahead of the tap: Safari only shares or copies right after one
+  for (const [id, [label]] of Object.entries(LOOKS)) {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.look = id; b.append(document.createElement('canvas'), label);
+    b.querySelector('canvas').setAttribute('aria-hidden', 'true'); b.addEventListener('click', () => { choose(id); }); $('sh-looks').append(b);
+  }
+  // City and Zipper put themselves together once when chosen. The picture to share is always the finished one.
+  let turn = 0;
+  function choose(look) {
+    pick.look = look; paint(); const mine = turn;
+    if (LOOKS[look][1].length < 6 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let t0; const frame = t => { if (mine !== turn) return; t0 ??= t; const p = Math.min(1, (t - t0) / 700); draw(main, look, 1, 1 - (1 - p) ** 3); if (p < 1) requestAnimationFrame(frame); }; requestAnimationFrame(frame);
+  }
+  // Swiping the card goes to the next look, and round again after the last.
+  const step = by => { const all = Object.keys(LOOKS); choose(all[(all.indexOf(pick.look) + by + all.length) % all.length]); };
+  let from = null; const pic = main.parentNode;
+  pic.addEventListener('touchstart', e => { from = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, {passive: true});
+  pic.addEventListener('touchend', e => { if (!from) return; const t = e.changedTouches[0], dx = t.clientX - from[0], dy = t.clientY - from[1]; from = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1); });
+  function swatches() {
+    $('sh-tints').replaceChildren(...Object.entries(TINTS[pick.look]).map(([name, c]) => {
+      const b = document.createElement('button'), on = name === tint(pick.look); b.type = 'button'; b.dataset.tint = name; b.title = name; b.setAttribute('aria-label', name); b.setAttribute('aria-pressed', on); b.style.setProperty('--dot', c.dot || c.bg);
+      b.addEventListener('click', () => { pick.tint[pick.look] = name; paint(); $('sh-tints').querySelector('[aria-pressed=true]').focus({preventScroll: true}); }); return b;
+    }));
+  }
+  const masked = () => (card.unmerged && pick.unmerged ? card.unmerged.all : card).repos.some(r => r.private);
+  function paint() {
+    const m = numbers(); turn++;
+    draw(main, pick.look, 1); image = new Promise(done => main.toBlob(done, 'image/png'));
+    main.setAttribute('aria-label', `${card.name}, ${year}: ${many(m.commits, 'commit')} on ${many(m.active, 'day')}, ${many(m.prs, 'pull request')} merged, ${short(m.added)} lines of code added and ${short(m.removed)} removed${m.open ? `, ${many(m.open.commits, 'commit')} not merged yet` : ''}.`);
+    root.querySelectorAll('[data-look]').forEach(b => { draw(b.querySelector('canvas'), b.dataset.look, .15); b.setAttribute('aria-pressed', b.dataset.look === pick.look); });
+    swatches(); $('sh-size').textContent = 'Size: ' + (pick.tall ? 'story' : 'post');
+    $('sh-unmerged').setAttribute('aria-pressed', pick.unmerged); $('sh-unmerged').hidden = !card.unmerged;
+    $('sh-tokens').setAttribute('aria-pressed', pick.tokens); $('sh-tokens').hidden = !card.tokens;
+    $('sh-names').setAttribute('aria-pressed', pick.names); $('sh-names').hidden = !masked(); msg.textContent = '';
+  }
+  $('sh-size').addEventListener('click', () => { pick.tall = !pick.tall; paint(); });
+  $('sh-unmerged').addEventListener('click', () => { pick.unmerged = !pick.unmerged; paint(); });
+  $('sh-tokens').addEventListener('click', () => { pick.tokens = !pick.tokens; paint(); });
+  $('sh-names').addEventListener('click', () => { pick.names = !pick.names; paint(); });
+
+  const fileName = () => `${card.name}-${year}-rewind-${pick.look}.png`.replace(/[^\w.-]+/g, '-');
+  $('sh-save').addEventListener('click', async () => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(await image); a.download = fileName(); a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000); msg.textContent = 'Saved as ' + a.download;
+  });
+  function caption() {
+    const m = numbers(), n = m.open ? m.open.commits : 0;
+    if (pick.look === 'city') return `A small city, built in ${year}.` + (n ? ` ${many(n, 'commit')} still under construction.` : '');
+    if (pick.look === 'zipper') return `${many(m.commits, 'commit')} in ${year}.` + (n ? ` ${num(n)} left to zip up.` : ' All zipped up.');
+    return `${many(m.commits, 'commit')} and ${short(m.added)} lines of code in ${year}.`;
+  }
+  const can = () => { try { return navigator.canShare({files: [new File([''], 'a.png', {type: 'image/png'})]}); } catch { return false; } };
+  $('sh-share').hidden = !can();
+  $('sh-share').addEventListener('click', async () => {
+    try { await navigator.share({files: [new File([await image], fileName(), {type: 'image/png'})], title: `${card.name}, ${year} on GitHub`, text: caption()}); }
+    catch (e) { if (e.name !== 'AbortError') msg.textContent = 'Sharing did not work here. Save the image instead.'; }
+  });
+  $('sh-copy').hidden = !(window.ClipboardItem && navigator.clipboard);
+  $('sh-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.write([new ClipboardItem({'image/png': image})]); msg.textContent = 'Copied. Paste it anywhere.'; }
+    catch { msg.textContent = 'Copying did not work here. Save the image instead.'; }
+  });
+  paint();
+})();
+</script>
+<script>
+(() => {
+  const stage = document.getElementById('stage'), slides = [...stage.querySelectorAll('.slide')];
+  const prog = document.getElementById('prog'), countEl = document.getElementById('count'), toggle = document.getElementById('toggle');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR = 9000; let cur = -1, timer = null, playing = !reduce;
+  const fmt = (n, d) => n.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+
+  stage.querySelectorAll('[data-bars]').forEach(el => {
+    const v = el.dataset.bars.split(',').map(Number), max = Math.max(...v), hi = Number(el.dataset.hi);
+    el.innerHTML = v.map((x, i) => `<i class="${i === hi ? 'hi' : ''}" style="height:${Math.max(2, x / max * 100)}%;--i:${i}" title="${fmt(x, 0)}"></i>`).join('');
+  });
+  stage.querySelectorAll('[data-rows]').forEach(el => {
+    const rows = el.dataset.rows.split(',').map(s => s.split(':')), max = Math.max(...rows.map(r => +r[1]));
+    el.innerHTML = rows.map(([k, n], i) => `<div class="row"><span>${esc(k)}</span><span class="tr"><i style="--w:${(n / max).toFixed(3)};--i:${i}"></i></span><span class="v">${fmt(+n, +el.dataset.dec || 0)}${esc(el.dataset.suffix || '')}</span></div>`).join('');
+  });
+  stage.querySelectorAll('[data-pm]').forEach(el => {
+    const k = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : Math.round(n / 1e3) + 'K';
+    const rows = el.dataset.pm.split(',').map(s => s.split(':')).map(([n, a, d]) => [n, +a, +d]), max = Math.max(...rows.map(r => r[1]));
+    el.innerHTML = rows.map(([n, a, d], i) => `<div class="pmr"><div class="nm">${esc(n)}<small><span class="p">+${k(a)}</span> <span class="m">\u2212${k(d)}</span></small></div><div class="tr"><i class="a" style="--w:${(a / max).toFixed(3)};--i:${i}"></i><i class="d" style="--w:${(d / max).toFixed(3)};--i:${i}"></i></div><div class="v">${k(a - d)}</div></div>`).join('');
+  });
+  slides.forEach(() => prog.insertAdjacentHTML('beforeend', '<span><i></i></span>'));
+  const segs = [...prog.children];
+
+  function countUp(el) {
+    const to = +el.dataset.count, dec = +(el.dataset.dec || 0);
+    if (reduce) { el.textContent = fmt(to, dec); return; }
+    const t0 = performance.now(), ms = 1300, run = el._run = (el._run || 0) + 1;
+    const step = t => { if (run !== el._run) return; const p = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - p, 4); el.textContent = fmt(to * e, dec); if (p < 1 && el.closest('.on')) requestAnimationFrame(step); else el.textContent = fmt(to, dec); };
+    el.textContent = fmt(0, dec); requestAnimationFrame(step);
+  }
+  let bar = null;
+  function schedule() {
+    clearTimeout(timer);
+    if (bar) { bar.cancel(); bar = null; }
+    segs.forEach((s, i) => { s.firstElementChild.style.transform = i < cur ? 'scaleX(1)' : 'scaleX(0)'; });
+    const last = cur === slides.length - 1, fill = segs[cur].firstElementChild;
+    if (playing && !last) {
+      bar = fill.animate([{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}], {duration: DUR, easing: 'linear', fill: 'forwards'});
+      timer = setTimeout(() => go(cur + 1), DUR);
+    } else fill.style.transform = 'scaleX(1)';
+    toggle.textContent = last ? 'Replay' : playing ? 'Pause' : 'Play';
+    toggle.setAttribute('aria-label', toggle.textContent);
+  }
+  function go(n) {
+    n = Math.max(0, Math.min(slides.length - 1, n)); if (n === cur) return;
+    slides.forEach((s, i) => s.classList.toggle('on', i === n)); cur = n;
+    slides[n].querySelectorAll('[data-count]').forEach(countUp);
+    countEl.textContent = (n + 1) + ' / ' + slides.length; schedule();
+  }
+  stage.addEventListener('click', e => {
+    if (e.target.closest('button, .sh-pic, .sh-side')) return;
+    const r = stage.getBoundingClientRect(); go(cur + ((e.clientX - r.left) < r.width * .3 ? -1 : 1));
+  });
+  toggle.addEventListener('click', () => { if (cur === slides.length - 1) { playing = !reduce; cur = -1; go(0); } else { playing = !playing; schedule(); } });
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1);
+    else if (e.key === ' ' && !e.target.closest?.('button')) { e.preventDefault(); toggle.click(); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else schedule(); });
+  go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>
