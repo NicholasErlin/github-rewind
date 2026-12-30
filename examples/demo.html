@@ -75,7 +75,7 @@
   .share{cursor:default;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:center;gap:0 34px}
   .share .bg{background:#15131f}
   .sh-pic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:478px;width:265px;touch-action:pan-y}
-  .sh-pic canvas{display:block;width:auto;height:auto;min-width:0;max-width:100%;max-height:calc(100% - 38px);border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 50px rgba(0,0,0,.5)}
+  .sh-pic canvas{cursor:pointer;display:block;width:auto;height:auto;min-width:0;max-width:100%;max-height:calc(100% - 38px);border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 50px rgba(0,0,0,.5)}
   .sh-side{min-width:0;display:grid;gap:16px;justify-items:start}
   .sh-side .kick,.sh-side .mid{margin:0}.sh-side .mid{font-size:clamp(28px,5vw,40px)}
   .share button{font:inherit;color:#fff;cursor:pointer}
@@ -92,7 +92,7 @@
   .sh-opts button,.sh-acts button{min-height:36px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24)}
   .sh-opts [aria-pressed=true]{background:rgba(255,255,255,.26);border-color:#fff}
   .sh-opts [aria-pressed=true]::before{content:"\2713\00a0"}
-  .sh-acts button{min-height:44px;padding:8px 20px;font-size:15px}
+  .sh-acts button{min-height:44px;padding:8px 18px;font-size:15px;font-variant-numeric:tabular-nums}
   .share .sh-acts button:first-child{background:#fff;color:#15131f;border-color:#fff}
   .sh-msg{margin:0;min-height:1.4em;font-size:13px;line-height:1.4;opacity:.85}
   .share [hidden]{display:none!important}
@@ -102,7 +102,7 @@
     .sh-side{width:100%;gap:10px;justify-items:center}
     .sh-side .kick,.sh-side .mid{display:none}
     .sh-looks button{flex-basis:42px;gap:4px;font-size:0;align-content:start}.sh-looks [aria-pressed=true]{font-size:11px}.sh-looks{min-height:96px}.sh-opts,.sh-acts{justify-content:center;gap:6px}
-    .sh-opts button{padding:4px 11px;min-height:34px;font-size:12px}.sh-acts button{padding:8px 15px;font-size:14px}
+    .sh-opts button{padding:4px 11px;min-height:34px;font-size:12px}.sh-acts button{padding:8px 12px;font-size:14px}
     .sh-msg{text-align:center}
   }
 </style>
@@ -223,6 +223,7 @@
       <div class="sh-acts">
         <button type="button" id="sh-share">Share</button>
         <button type="button" id="sh-save">Save image</button>
+        <button type="button" id="sh-video">Save video</button>
         <button type="button" id="sh-copy">Copy</button>
       </div>
       <p class="sh-msg" id="sh-msg" role="status"></p>
@@ -234,7 +235,7 @@
 </div>
 <script type="application/json" id="card">{"name":"Acme","from":"2026-01-01","to":"2026-12-31","commits":4812,"added":1032935,"removed":319740,"repoCount":6,"days":[2,19,0,0,0,0,12,3,9,0,0,5,13,14,16,14,0,0,8,9,4,8,9,0,0,9,11,5,14,28,0,0,11,12,6,0,13,0,0,0,0,12,20,36,0,0,0,21,16,10,19,0,0,13,4,16,31,0,0,0,19,7,20,49,16,0,0,4,8,9,8,4,0,0,8,8,7,25,19,0,0,10,12,9,14,14,0,0,9,9,0,27,3,0,0,0,10,27,13,11,0,0,8,27,12,16,11,0,0,14,28,36,12,5,0,0,0,30,6,5,17,0,0,6,21,27,30,3,0,0,30,36,34,4,3,0,0,0,4,8,31,30,0,0,23,27,10,11,1,0,0,14,42,21,26,29,0,0,27,15,18,0,20,0,0,0,21,19,17,16,0,0,16,18,31,9,9,0,0,5,29,6,7,8,0,0,12,25,4,16,26,0,0,0,11,28,36,14,0,0,15,21,9,8,29,0,0,20,14,9,0,0,0,0,22,9,0,7,29,0,0,3,14,37,26,5,0,0,6,22,6,40,7,0,0,32,11,9,10,0,0,0,2,36,20,9,16,0,0,57,33,13,41,16,0,0,3,33,14,0,22,0,0,30,0,18,19,10,0,0,34,31,0,34,39,0,0,0,26,34,23,29,0,0,38,38,23,0,37,0,0,30,17,24,20,48,0,0,37,44,30,29,10,0,0,76,50,49,72,14,0,0,45,48,19,0,20,0,0,0,43,15,15,75,0,0,31,36,42,52,19,0,0,21,8,49,53,15,0,0,13,44,20,53,0,0,0,20,23,0,0,26,0,0,33,49,0,16,0,0,0,64,20,26,59],"repos":[{"name":"storefront","commits":1604},{"name":"checkout-api","commits":1121,"private":true},{"name":"mobile-app","commits":868,"private":true},{"name":"search","commits":541},{"name":"design-system","commits":412},{"name":"infra","commits":266,"private":true}],"lines":[{"name":"storefront","added":341200,"removed":98400},{"name":"mobile-app","added":251300,"removed":88650,"private":true},{"name":"checkout-api","added":214800,"removed":61900,"private":true},{"name":"search","added":118635,"removed":41200},{"name":"design-system","added":78400,"removed":18140},{"name":"infra","added":28600,"removed":11450,"private":true}],"languages":[{"name":"TypeScript","added":512400},{"name":"Kotlin","added":168300},{"name":"Swift","added":121900},{"name":"Python","added":74200},{"name":"CSS","added":41800},{"name":"SQL","added":12700}],"prsMerged":1204,"tokens":{"total":18400000000,"cached":17300000000,"output":96000000,"from":"2026-01-01","to":"2026-12-31"},"unmerged":{"commits":138,"added":21480,"removed":6120,"prs":19,"branches":7,"all":{"repoCount":6,"days":[2,19,0,0,0,0,12,3,9,0,0,5,13,14,16,14,0,0,8,9,4,8,9,0,0,9,11,5,14,28,0,0,11,12,6,0,13,0,0,0,0,12,20,36,0,0,0,21,16,10,19,0,0,13,4,16,31,0,0,0,19,7,20,49,16,0,0,4,8,9,8,4,0,0,8,8,7,25,19,0,0,10,12,9,14,14,0,0,9,9,0,27,3,0,0,0,10,27,13,11,0,0,8,27,12,16,11,0,0,14,28,36,12,5,0,0,0,30,6,5,17,0,0,6,21,27,30,3,0,0,30,36,34,4,3,0,0,0,4,8,31,30,0,0,23,27,10,11,1,0,0,14,42,21,26,29,0,0,27,15,18,0,20,0,0,0,21,19,17,16,0,0,16,18,31,9,9,0,0,5,29,6,7,8,0,0,12,25,4,16,26,0,0,0,11,28,36,14,0,0,15,21,9,8,29,0,0,20,14,9,0,0,0,0,22,9,0,7,29,0,0,3,14,37,26,5,0,0,6,22,6,40,7,0,0,32,11,9,10,0,0,0,2,36,20,9,16,0,0,57,33,13,41,16,0,0,3,33,14,0,22,0,0,30,0,18,19,10,0,0,34,31,0,34,39,0,0,0,26,34,23,29,0,0,38,39,23,0,37,0,0,32,19,24,20,49,0,0,37,45,31,31,10,0,0,76,52,50,74,17,0,0,48,53,20,0,23,0,0,0,44,19,16,79,0,0,32,39,42,58,20,0,0,26,10,51,54,18,0,0,21,49,25,57,0,0,0,25,29,0,0,29,0,0,36,51,0,21,0,0,0,68,26,32,71],"lines":[{"name":"storefront","added":344300,"removed":99400},{"name":"mobile-app","added":258580,"removed":90760,"private":true},{"name":"checkout-api","added":224600,"removed":64500,"private":true},{"name":"search","added":118635,"removed":41200},{"name":"design-system","added":78400,"removed":18140},{"name":"infra","added":29900,"removed":11860,"private":true}],"languages":[{"name":"TypeScript","added":523700},{"name":"Kotlin","added":173200},{"name":"Swift","added":124280},{"name":"Python","added":74200},{"name":"CSS","added":41800},{"name":"SQL","added":12700}],"repos":[{"name":"storefront","commits":1626},{"name":"checkout-api","commits":1182,"private":true},{"name":"mobile-app","commits":908,"private":true},{"name":"search","commits":541},{"name":"design-system","commits":412},{"name":"infra","commits":281,"private":true}]}}}</script>
 <script>
-// The share slide: draws the numbers in #card onto a canvas, in one of seven looks, each in five colours. Nothing leaves the page until the person shares it.
+// The share slide: draws the numbers in #card onto a canvas, in one of seven looks, each in five colours. Each look also moves, and can be saved as a video. Nothing leaves the page until the person shares it.
 (() => {
   const $ = id => document.getElementById(id), root = $('share');
   let card = null;
@@ -265,7 +266,7 @@
     return {
       langs: langs.filter(l => l.added / code >= .005).slice(0, 5).map(l => ({name: l.name, share: l.added / code})),
       open: u, months: months.slice(-12), streak, days: all.days, commits: card.commits + (u ? u.commits : 0), active: all.days.filter(Boolean).length,
-      best: {day: say(dateAt(best), {month: 'short', day: 'numeric'}), n: all.days[best]}, repoCount: all.repoCount, prs: card.prsMerged,
+      best: {day: say(dateAt(best), {month: 'short', day: 'numeric'}), n: all.days[best], i: best}, repoCount: all.repoCount, prs: card.prsMerged,
       tokens: pick.tokens && card.tokens ? short(card.tokens.total) : '',
       added: card.added + (u ? u.added : 0), removed: card.removed + (u ? u.removed : 0),
       repos: all.repos.map(mask), lines: (all.lines || []).map(mask),
@@ -331,226 +332,324 @@
   };
   const tint = look => pick.tint[look] || Object.keys(TINTS[look])[0];
 
+  // Motion. Everything below is a function of time in seconds, so any moment of a card can be drawn on its own.
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), seg = (t, from, len) => clamp((t - from) / len), mix = (a, b, p) => a + (b - a) * p;
+  const out = p => 1 - (1 - p) ** 4, both = p => p < .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2, back = p => p <= 0 ? 0 : p >= 1 ? 1 : 1 + 2.4 * (p - 1) ** 3 + 1.4 * (p - 1) ** 2;
+  const up = (n, p) => Math.round(n * out(p)), tokensAt = p => short(p < 1 ? card.tokens.total * out(p) : card.tokens.total) + ' tokens';
+  const blend = (a, b, p) => 'rgb(' + [1, 3, 5].map(i => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), p))).join() + ')';
+  // A line of text that slides up out of nothing.
+  function rise(g, s, x, y, size, o, p) {
+    if (p <= 0) return 0; if (p >= 1) return text(g, s, x, y, size, o);
+    g.save(); g.beginPath(); g.rect(0, y - size * .98, 1080, size * 1.28); g.clip(); const w = text(g, s, x, y + (1 - out(p)) * size * 1.25, size, o); g.restore(); return w;
+  }
+  // A number whose digits roll into place.
+  function roll(g, s, x, y, size, o, p) {
+    if (p <= 0) return; if (p >= 1) return text(g, s, x, y, size, o);
+    g.save(); g.globalAlpha = 0; text(g, s, x, y, size, o); g.globalAlpha = 1; const z = +g.font.match(/([\d.]+)px/)[1]; g.beginPath(); g.rect(0, y - z * .8, 1080, z * .86); g.clip();
+    [...s].forEach((d, i) => {
+      const left = x + g.measureText(s.slice(0, i)).width, q = out(clamp(p * 1.45 - i * .45 / s.length)), turns = 6 + i * 2, pos = (1 - q) * turns; if (!/\d/.test(d)) return g.fillText(d, left, y + (1 - q) * z);
+      for (let k = Math.floor(pos); k <= pos + 1 && k < turns; k++) g.fillText(String((+d + k) % 10), left, y + (k - pos) * z * .95);
+    }); g.restore();
+  }
+  // Something see-through while it arrives.
+  const fade = (g, p, paint) => { if (p <= 0) return; g.save(); g.globalAlpha = p; paint(); g.restore(); };
+
+  // Each look gets the size, the numbers and its colours, and returns how long it plays and how to draw it at a time. Its last moment is the card itself.
   const LOOKS = {
     // The year as a city. A building for each month, taller for more commits (by square root, so quiet months still show), with a window for each of its days.
-    city: ['City', (g, W, H, m, c, go) => {
-      const S = H > 1500, P = 72, street = S ? 1440 : 1015, road = S ? 60 : 50, peak = S ? 750 : 575, low = S ? 206 : 166, fy = low / 11.3, u = m.open;
-      const sky = g.createLinearGradient(0, 0, 0, street); sky.addColorStop(0, c.sky[0]); sky.addColorStop(1, c.sky[1]); g.fillStyle = sky; g.fillRect(0, 0, W, H);
-      const disc = (r, a) => { g.globalAlpha = a; g.fillStyle = c.sun; g.beginPath(); g.arc(W - (S ? 190 : 160), S ? 185 : 130, r, 0, 7); g.fill(); g.globalAlpha = 1; }; disc(S ? 130 : 92, .14); disc(S ? 98 : 70, 1);
-      const y = S ? [112, 270, 376, 462, 526, 578] : [82, 195, 276, 344, 396, 440];
-      text(g, card.name, P, y[0], 42, {w: 700, c: c.soft, max: 620}); text(g, year, P - 6, y[1], S ? 190 : 138, {w: 800, c: c.ink, ls: -.05, max: 620});
-      text(g, many(m.commits, 'commit'), P - 2, y[2], S ? 88 : 68, {w: 800, c: c.ink, ls: -.035, max: 640});
-      const dw = text(g, many(m.active, 'active day'), W - P, y[2], S ? 38 : 34, {c: c.soft, a: 'right', max: 260}); box(g, W - P - dw - 40, y[2] - 28, 28, 32, 3, c.wall); box(g, W - P - dw - 34, y[2] - 21, 16, 18, 2, c.lit);
-      text(g, 'lines of code', lines(g, m, P, y[3], S ? 62 : 50, {plus: c.plus, minus: c.minus}) + 18, y[3], S ? 38 : 34, {c: c.soft, max: 300});
-      if (u && u.commits) {
-        text(g, `${many(u.commits, 'commit')} still under construction`, P, y[4], S ? 46 : 40, {w: 700, c: c.site, max: W - 2 * P}); text(g, `+${short(u.added)} \u2212${short(u.removed)} lines not merged yet`, P, y[5], S ? 38 : 34, {c: c.soft, max: W - 2 * P});
-      } else text(g, `${many(m.prs, 'pull request')} merged in ${many(m.repoCount, 'repo')}`, P, y[4], S ? 40 : 36, {c: c.soft, max: W - 2 * P});
-      if (m.tokens) text(g, m.tokens + ' tokens', u && u.commits ? W - P : P, y[5], S ? 38 : 34, {c: c.soft, a: u && u.commits ? 'right' : 'left', max: 300});
-      const n = m.months.length, slot = (W - 2 * P) / n, w = Math.min(slot - 12, 150), all = o => o.merged + o.open, most = Math.max(...m.months.map(all), 1), left = i => P + i * slot + (slot - w) / 2;
-      const tops = m.months.map(o => street - (all(o) ? low + (street - peak - low) * Math.sqrt(all(o) / most) : 0));
-      let seen = 0; const lit = go * m.days.length;
-      m.months.forEach((o, i) => {
-        const x = left(i), top = tops[i], h = street - top, up = h * o.open / Math.max(1, all(o)), roof = top + up, fx = (w - 12) / 3;
-        if (h) {
-          if (roof < street) { g.fillStyle = c.wall; g.fillRect(x, roof, w, street - roof); if (up < 1) g.fillRect(x - 4, roof - 6, w + 8, 10); }
-          for (let q = street - low - fy * .5; q > top + 14; q -= fy) box(g, x + 9, q, w - 18, 4, 2, q > roof + 6 ? c.dim : c.site + '55');  // plain floors above the days
-          if (up > 0) {  // the part still under scaffolding
-            g.save(); g.beginPath(); g.rect(x, top, w, Math.max(up, 7)); g.clip(); g.fillStyle = c.site + '40'; g.fillRect(x, top, w, up); g.strokeStyle = c.site; g.lineWidth = 7; g.strokeRect(x + 3, top + 3, w - 6, up + 6);
-            g.lineWidth = 5; for (let q = top; q < roof; q += 56) { g.beginPath(); g.moveTo(x, q); g.lineTo(x + w, q + 56); g.moveTo(x, q + 56); g.lineTo(x + w, q + 56); g.stroke(); } g.restore();
-          }
-          o.days.forEach(([, v], k) => box(g, x + 6 + (k % 3) * fx + (fx - 14) / 2, street - (Math.floor(k / 3) + 1) * fy - 4, 14, fy - 6, 2, v && seen + k < lit ? c.lit : c.dim));
-          text(g, num(all(o)), x + w / 2, top - 16, 30, {w: 700, c: c.ink, a: 'center', max: slot - 12});
-        }
-        seen += o.days.length;
-      });
-      if (u && u.commits) {  // a crane beside the month with the most unmerged work, its hook over the gap next door
-        const i = m.months.reduce((b, o, k) => o.open > m.months[b].open ? k : b, 0), way = i < 3 ? 1 : -1, cx = P + (i + (way < 0 ? 1 : 0)) * slot + (way < 0 && i === n - 1 ? 8 : 0), near = tops.filter((_, k) => (k - i) * way >= -1 && (k - i) * way <= 2), cy = Math.min(...near) - (S ? 112 : 92), far = cx + way * slot * 2.5, hook = cx + way * slot * 2;
-        g.strokeStyle = c.site; g.lineWidth = 7; g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, street - 4); g.lineTo(cx, cy - 34); g.lineTo(far, cy); g.lineTo(cx - way * 38, cy); g.lineTo(cx, cy - 34); g.stroke();
-        const drop = cy + 12 + (Math.min(...near.slice(way < 0 ? -4 : 0)) - 66 - cy) * go; g.lineWidth = 4; g.beginPath(); g.moveTo(hook, cy); g.lineTo(hook, drop); g.arc(hook - 7, drop, 7, 0, Math.PI * .95); g.stroke(); g.lineCap = 'butt';
-      }
-      g.fillStyle = c.road; g.fillRect(0, street, W, H - street); m.months.forEach((o, i) => text(g, o.name, P + (i + .5) * slot, street + road / 2 + 11, 31, {w: 600, c: '#ffffff', a: 'center', max: slot - 6}));
-      // The languages are the rock it stands on: thicker for more lines.
+    // The camera follows the street while the months are built, then pulls back.
+    city: ['City', (W, H, m, c) => {
+      const S = H > 1500, P = 72, street = S ? 1440 : 1015, road = S ? 60 : 50, peak = S ? 750 : 575, low = S ? 206 : 166, fy = low / 11.3, u = m.open && m.open.commits ? m.open : null, M = m.months, n = M.length, y = S ? [112, 270, 376, 462, 526, 578] : [82, 195, 276, 344, 396, 440];
+      const slot = (W - 2 * P) / n, w = Math.min(slot - 12, 150), all = o => o.merged + o.open, most = Math.max(...M.map(all), 1), sum = M.reduce((t, o) => t + all(o), 0), lights = M.reduce((t, o) => t + o.days.filter(d => d[1]).length, 0), left = i => P + i * slot + (slot - w) / 2, tall = M.map(o => all(o) ? low + (street - peak - low) * Math.sqrt(all(o) / most) : 0);
+      const took = M.map(o => .36 + .8 * Math.sqrt(all(o) / most) ** 1.5), pace = Math.min(1, 6.2 / took.reduce((a, b) => a + b)), from = []; let built = 1.25; took.forEach((d, i) => { took[i] = d *= pace; from.push(built); built += d * .82; }); built += took[n - 1] * .18;
+      const last = built + .1, length = last + (u ? 5 : 3.6), grow = (i, t) => both(seg(t, from[i], took[i])), lit = (i, t) => seg(t, from[i] + took[i] * .55, .75) * (M[i].days.length + 1);
+      const near = tall.map((h, i) => i === n - 1 ? 1 : Math.min(2.3, (S ? 760 : 510) / h)); for (let i = n - 2; i >= 0; i--) near[i] = Math.max(near[i], near[i + 1]);  // never so close that a roof reaches the words
+      const aim = t => { let i = 0; while (i < n - 1 && t > from[i + 1]) i++; const j = Math.min(n - 1, i + 1), p = j > i ? seg(t, from[i], from[j] - from[i]) : 0; return [mix(near[i], near[j], p), mix(left(i), left(j), p) + w / 2]; };
+      const dawn = c.ink === '#ffffff' ? ['#35245f', '#ff9166'] : ['#ffe3c2', '#ffc49a'];
       const rock = m.langs.slice(0, 3), rest = 1 - rock.reduce((t, l) => t + l.share, 0); if (rock.length && rest >= .005) rock.push({name: 'Other', share: rest});
-      if (!rock.length) return text(g, `${many(m.prs, 'pull request')} merged in ${many(m.repoCount, 'repo')}`, P, street + road + 80, 38, {c: '#ffffff', max: W - 2 * P});
-      const ground = street + road, head = S ? 62 : 50, least = S ? 68 : 52, spare = H - ground - head - least * rock.length - (S ? 24 : 10); let gy = ground;
-      rock.forEach((l, i) => {
-        const h = least + spare * l.share + (i ? 0 : head), bend = i ? (i % 2 ? 9 : -9) : 0, by = gy + (i ? 0 : head) + (h - (i ? 0 : head)) / 2 + 13;
-        g.fillStyle = c.ground[i]; g.beginPath(); g.moveTo(0, gy - bend); g.bezierCurveTo(W * .3, gy + bend * 1.6, W * .62, gy - bend * 1.8, W, gy + bend); g.lineTo(W, H); g.lineTo(0, H); g.fill();
-        if (!i) text(g, 'Languages by lines added', P, gy + (S ? 48 : 40), 32, {c: '#ffffffd0'});
-        text(g, l.name, P, by, 38, {w: 700, c: '#ffffff', max: 640}); text(g, (l.name === 'Other' ? 100 - rock.slice(0, -1).reduce((t, r) => t + Math.round(r.share * 100), 0) : Math.round(l.share * 100)) + '%', W - P, by, 38, {w: 700, c: '#ffffff', a: 'right'}); gy += h;
-      });
-    }],
-    // Merged work is zipped up. The open part is the share of commits not merged yet.
-    zipper: ['Zipper', (g, W, H, m, c, go) => {
-      const S = H > 1500, mid = W / 2, u = m.open, top = S ? 680 : 455, end = S ? 1610 : 1105, share = u ? u.commits / Math.max(1, m.commits) : 0, open = share + (1 - go) * (.94 - share), at = top + (end - top) * open + (open ? 0 : 6), pitch = 26, wide = Math.min(150, (at - top) * 1.5);
-      const line = (s, y, size, o = {}) => text(g, s, mid, y, size, {c: c.ink, a: 'center', max: W - 144, ...o});
-      g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
-      const y = S ? [122, 306, 414, 518, 588, 1712, 1786] : [80, 200, 280, 348, 402, 1196, 1258];
-      text(g, card.name, 72, y[0], 40, {w: 700, c: c.ink, max: 560}); text(g, 'GitHub Rewind', W - 72, y[0], 40, {c: c.ink, a: 'right'});
-      line(year, y[1], S ? 180 : 134, {w: 800, ls: -.05}); line(many(m.commits, 'commit'), y[2], S ? 80 : 62, {w: 800, ls: -.035});
-      if (u) { line(u.commits ? num(u.commits) + ' not merged yet' : 'All of them merged', y[3], S ? 56 : 46, {w: 700, c: c.sun}); if (u.commits) line(`+${short(u.added)} \u2212${short(u.removed)} lines waiting`, y[4], S ? 38 : 34); }
-      else line(`Longest streak: ${many(m.streak, 'day')}`, y[3], S ? 46 : 40, {c: c.sun});
-      // the two halves of the jacket, curving apart above the slider
-      const edge = q => q >= at ? 0 : wide * Math.pow((at - q) / Math.max(1, at - top), 1.35), points = []; for (let q = top; q < at; q += 6) points.push([edge(q), q]); points.push([0, at]);
-      g.fillStyle = c.lining; g.fillRect(mid - wide - 40, top, 2 * wide + 80, at - top + 4);
-      for (const [side, cloth] of [[-1, c.left], [1, c.right]]) {
-        const out = side < 0 ? 0 : W, shape = off => { g.beginPath(); points.forEach(([d, q], i) => g[i ? 'lineTo' : 'moveTo'](mid + side * (d + off), q)); g.lineTo(mid + side * off, end); };
-        shape(0); g.lineTo(out, end); g.lineTo(out, top); g.closePath(); g.fillStyle = cloth; g.fill();
-        g.lineWidth = 58; g.strokeStyle = '#00000038'; g.save(); g.clip(); shape(29); g.stroke(); g.restore();
-        g.strokeStyle = c.stitch; g.lineWidth = 4; g.setLineDash([16, 11]); shape(78); g.stroke(); shape(94); g.stroke();
-        for (const off of [30, 48]) { g.beginPath(); g.moveTo(Math.abs(out - off), top); g.lineTo(Math.abs(out - off), end); g.stroke(); } g.beginPath(); g.moveTo(mid + side * 100, end - 34); g.lineTo(out, end - 34); g.stroke(); g.setLineDash([]);
+
+      function building(g, o, i, t) {
+        const e = grow(i, t), x = left(i), h = tall[i] * e, top = street - h, open = h * o.open / Math.max(1, all(o)), roof = top + open, fx = (w - 12) / 3, on = lit(i, t); if (h < 1) return;
+        g.save(); if (e < 1) { g.beginPath(); g.rect(x - 8, top - 90, w + 16, h + 90); g.clip(); }
+        if (roof < street) { g.fillStyle = c.wall; g.fillRect(x, roof, w, street - roof); if (open < 1) g.fillRect(x - 4, roof - 6, w + 8, 10); }
+        for (let q = street - low - fy * .5; q > top + 14; q -= fy) box(g, x + 9, q, w - 18, 4, 2, q > roof + 6 ? c.dim : c.site + '55');  // plain floors above the days
+        if (open > 0) {  // the part still under scaffolding
+          g.save(); g.beginPath(); g.rect(x, top, w, Math.max(open, 7)); g.clip(); g.fillStyle = c.site + '40'; g.fillRect(x, top, w, open); g.strokeStyle = c.site; g.lineWidth = 7; g.strokeRect(x + 3, top + 3, w - 6, open + 6);
+          g.lineWidth = 5; for (let q = top; q < roof; q += 56) { g.beginPath(); g.moveTo(x, q); g.lineTo(x + w, q + 56); g.moveTo(x, q + 56); g.lineTo(x + w, q + 56); g.stroke(); } g.restore();
+        }
+        o.days.forEach(([, v], k) => { const q = street - (Math.floor(k / 3) + 1) * fy - 4; if (e === 1 || q > top + 4) box(g, x + 6 + (k % 3) * fx + (fx - 14) / 2, q, 14, fy - 6, 2, v && k + 1 <= on ? c.lit : c.dim); });
+        text(g, num(Math.round(all(o) * e)), x + w / 2, top - 16, 30, {w: 700, c: c.ink, a: 'center', max: slot - 12}); g.restore();
       }
-      const tooth = (x, q, turn) => { g.save(); g.translate(x, q); g.rotate(turn); box(g, -24, -10, 48, 20, 6, c.shade); box(g, -24, -10, 48, 15, 6, c.metal); g.restore(); };
-      for (const side of [-1, 1]) for (let q = end - 20 - (side > 0 ? pitch / 2 : 0); q > top + 16; q -= pitch) { const d = edge(q); tooth(mid + side * (d + 18), q, side * Math.atan2(edge(q - 6) - edge(q + 6), 12)); }
-      box(g, mid - 54, end - 16, 108, 30, 8, c.shade); box(g, mid - 54, end - 16, 108, 22, 8, c.metal);
-      // the slider and its pull
-      g.save(); g.translate(mid, at + 46); g.shadowColor = '#00000066'; g.shadowBlur = 22; g.shadowOffsetY = 8;
-      g.fillStyle = c.shade; g.beginPath(); g.moveTo(-61, -44); g.quadraticCurveTo(0, -78, 61, -44); g.lineTo(46, 52); g.quadraticCurveTo(0, 74, -46, 52); g.closePath(); g.fill(); g.shadowColor = 'transparent';
-      g.fillStyle = c.metal; g.beginPath(); g.moveTo(-55, -42); g.quadraticCurveTo(0, -71, 55, -42); g.lineTo(41, 42); g.quadraticCurveTo(0, 60, -41, 42); g.closePath(); g.fill();
-      g.shadowColor = '#00000066'; g.beginPath(); g.roundRect(-40, 8, 80, 160, 26); g.roundRect(-18, 84, 36, 58, 14); g.fillStyle = c.shade; g.fill('evenodd'); g.shadowColor = 'transparent'; g.beginPath(); g.roundRect(-34, 13, 68, 146, 22); g.roundRect(-23, 79, 46, 68, 17); g.fillStyle = c.metal; g.fill('evenodd');
-      box(g, -13, -30, 26, 62, 13, c.shade); box(g, -8, -26, 16, 50, 8, c.metal); g.restore();
-      const ny = S ? 1236 : 842; [['+' + short(m.added), 'lines added', 247, c.plus], ['\u2212' + short(m.removed), 'lines removed', W - 247, c.minus]].forEach(([n, k, x, tone]) => { text(g, n, x, ny, 112, {w: 800, c: tone, a: 'center', ls: -.045, max: 340}); text(g, k, x, ny + 58, 40, {w: 600, c: tone, a: 'center', max: 340}); });
-      line(many(m.prs, 'pull request') + ' merged', y[5], S ? 50 : 44, {w: 700}); line(`${many(m.repoCount, 'repo')}, ${many(m.active, 'active day')}${m.tokens && `, ${m.tokens} tokens`}`, y[6], S ? 40 : 36);
+      function crane(g, t) {  // beside the month with the most unmerged work, its hook over the gap next door
+        const i = M.reduce((b, o, k) => o.open > M[b].open ? k : b, 0), way = i < 3 ? 1 : -1, cx = P + (i + (way < 0 ? 1 : 0)) * slot + (way < 0 && i === n - 1 ? 8 : 0), by = tall.map(h => street - h).filter((_, k) => (k - i) * way >= -1 && (k - i) * way <= 2), cy = Math.min(...by) - (S ? 112 : 92), far = cx + way * slot * 2.5, hook = cx + way * slot * 2;
+        const a = both(seg(t, last, .8)), b = both(seg(t, last + .55, .7)), d = both(seg(t, last + 1.1, .9)), sway = 5 * Math.sin((t - last) * 2.2) * d * (1 - seg(t, length - 1.2, 1));
+        g.strokeStyle = c.site; g.lineWidth = 7; g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, street - 4); g.lineTo(cx, mix(street - 4, cy - 34, a)); if (b > 0) { g.lineTo(mix(cx - way * 38, far, b), cy); g.lineTo(cx - way * 38, cy); g.lineTo(cx, cy - 34); } g.stroke();
+        if (d > 0) { const drop = cy + 12 + (Math.min(...by.slice(way < 0 ? -4 : 0)) - 66 - cy) * d; g.lineWidth = 4; g.beginPath(); g.moveTo(hook, cy); g.lineTo(hook + sway, drop); g.arc(hook + sway - 7, drop, 7, 0, Math.PI * .95); g.stroke(); } g.lineCap = 'butt';
+      }
+      function rocks(g, p) {  // the languages are the rock it stands on: thicker for more lines
+        if (!rock.length) return fade(g, p, () => text(g, `${many(m.prs, 'pull request')} merged in ${many(m.repoCount, 'repo')}`, P, street + road + 80, 38, {c: '#ffffff', max: W - 2 * P}));
+        const ground = street + road, head = S ? 62 : 50, least = S ? 68 : 52, spare = H - ground - head - least * rock.length - (S ? 24 : 10); let gy = ground;
+        rock.forEach((l, i) => {
+          const h = least + spare * l.share + (i ? 0 : head), bend = i ? (i % 2 ? 9 : -9) : 0, by = gy + (i ? 0 : head) + (h - (i ? 0 : head)) / 2 + 13, share = l.name === 'Other' ? 100 - rock.slice(0, -1).reduce((t, r) => t + Math.round(r.share * 100), 0) : Math.round(l.share * 100);
+          g.fillStyle = c.ground[i]; g.beginPath(); g.moveTo(0, gy - bend); g.bezierCurveTo(W * .3, gy + bend * 1.6, W * .62, gy - bend * 1.8, W, gy + bend); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+          fade(g, p, () => { if (!i) text(g, 'Languages by lines added', P, gy + (S ? 48 : 40), 32, {c: '#ffffffd0'}); text(g, l.name, P, by, 38, {w: 700, c: '#ffffff', max: 640}); text(g, Math.round(share * both(p)) + '%', W - P, by, 38, {w: 700, c: '#ffffff', a: 'right'}); }); gy += h;
+        });
+      }
+      return [length, (g, t) => {
+        let z = 0, x = 0; for (let k = -12; k <= 12; k++) { const [a, b] = aim(t + .3 + k * .045); z += a / 25; x += b / 25; } if (t >= built) z = 1;
+        const sy = mix(street, S ? 1500 : 1060, (z - 1) / 1.3), late = both(seg(t, .3, 4.2)), sky = g.createLinearGradient(0, 0, 0, sy); sky.addColorStop(0, blend(dawn[0], c.sky[0], late)); sky.addColorStop(1, blend(dawn[1], c.sky[1], late)); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+        const rising = out(seg(t, 0, 1.3)), disc = (r, a) => { g.globalAlpha = a; g.fillStyle = blend('#ffd98a', c.sun, late); g.beginPath(); g.arc(W - (S ? 190 : 160), mix(street - 200, S ? 185 : 130, rising), r, 0, 7); g.fill(); g.globalAlpha = 1; }; disc((S ? 130 : 92) + 5 * Math.sin(t * 1.6) * (1 - seg(t, length - 1.2, 1)), .14); disc(S ? 98 : 70, 1);
+        g.save(); g.translate(clamp(W * .56 - x * z, W - W * z, 0), sy - street * z); g.scale(z, z); M.forEach((o, i) => building(g, o, i, t)); if (u && t > last) crane(g, t);
+        g.fillStyle = c.road; g.fillRect(0, street, W, H - street); M.forEach((o, i) => text(g, o.name, P + (i + .5) * slot, street + road / 2 + 11, 31, {w: 600, c: '#ffffff', a: 'center', max: slot - 6})); rocks(g, seg(t, built - .75, .9)); g.restore();
+        // the words stay put, and count what has been built so far
+        const part = t >= built ? 1 : M.reduce((q, o, i) => q + all(o) * grow(i, t), 0) / Math.max(1, sum), days = t >= last ? m.active : Math.round(m.active * M.reduce((q, o, i) => q + o.days.filter(([, v], k) => v && k + 1 <= lit(i, t)).length, 0) / Math.max(1, lights));
+        rise(g, card.name, P, y[0], 42, {w: 700, c: c.soft, max: 620}, seg(t, .15, .6)); rise(g, year, P - 6, y[1], S ? 190 : 138, {w: 800, c: c.ink, ls: -.05, max: 620}, seg(t, .3, .7)); rise(g, many(Math.round(m.commits * part), 'commit'), P - 2, y[2], S ? 88 : 68, {w: 800, c: c.ink, ls: -.035, max: 640}, seg(t, .75, .6));
+        fade(g, seg(t, .95, .6), () => {
+          const dw = text(g, many(days, 'active day'), W - P, y[2], S ? 38 : 34, {c: c.soft, a: 'right', max: 260}); box(g, W - P - dw - 40, y[2] - 28, 28, 32, 3, c.wall); box(g, W - P - dw - 34, y[2] - 21, 16, 18, 2, c.lit);
+          text(g, 'lines of code', lines(g, {added: Math.round(m.added * part), removed: Math.round(m.removed * part)}, P, y[3], S ? 62 : 50, {plus: c.plus, minus: c.minus}) + 18, y[3], S ? 38 : 34, {c: c.soft, max: 300});
+        });
+        if (u) { rise(g, `${many(u.commits, 'commit')} still under construction`, P, y[4], S ? 46 : 40, {w: 700, c: c.site, max: W - 2 * P}, seg(t, last + .5, .6)); rise(g, `+${short(u.added)} \u2212${short(u.removed)} lines not merged yet`, P, y[5], S ? 38 : 34, {c: c.soft, max: W - 2 * P}, seg(t, last + .75, .6)); }
+        else rise(g, `${many(m.prs, 'pull request')} merged in ${many(m.repoCount, 'repo')}`, P, y[4], S ? 40 : 36, {c: c.soft, max: W - 2 * P}, seg(t, last + .2, .6));
+        if (m.tokens) rise(g, tokensAt(seg(t, last + .9, 1.4)), u ? W - P : P, y[5], S ? 38 : 34, {c: c.soft, a: u ? 'right' : 'left', max: 300}, seg(t, last + .9, .6));
+      }];
     }],
-    cover: ['Cover', (g, W, H, m, c) => {
-      const S = H > 1500, P = 84;
-      g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
-      const petal = (x, y, r, tint) => { g.save(); g.translate(x, y); g.rotate(-34 * Math.PI / 180); g.globalAlpha = .3; box(g, -r, -r, 2 * r, 2 * r, [r * .16, r, r, r], tint); g.restore(); };
-      petal(W * 1.0, S ? 250 : 130, S ? 330 : 270, c.a); petal(W * .98, H * .97, S ? 380 : 300, c.b);
-      const y = S ? [140, 400, 498, 800, 892, 944, 1072, 1508] : [104, 270, 342, 556, 630, 676, 776, 1122];
-      text(g, card.name, P, y[0], 42, {w: 700, c: c.soft, max: W - 2 * P});
-      text(g, year, P - 8, y[1], S ? 300 : 210, {w: 800, c: c.ink, ls: -.05, max: W - 2 * P});
-      text(g, 'GitHub Rewind', P, y[2], S ? 92 : 70, {f: SERIF, c: c.soft});
-      text(g, num(m.commits), P - 6, y[3], S ? 260 : 190, {w: 800, c: c.ink, ls: -.05, max: W - 2 * P});
-      text(g, 'commits', P, y[4], 52, {w: 700, c: c.ink});
-      if (m.open) text(g, `${num(m.open.commits)} of them not merged yet`, P, y[5], 38, {c: c.soft, max: 450});
-      if (m.tokens) text(g, m.tokens + ' tokens', P + (m.open ? 470 : 0), y[5], 38, {c: c.soft, max: 430});
-      [['+' + short(m.added), 'lines of code added', c.plus], ['\u2212' + short(m.removed), 'lines removed', c.minus], [num(m.active), 'active days'], [num(m.prs), 'pull requests merged'],
-        ...(S ? [[num(m.repoCount), m.repoCount === 1 ? 'repo' : 'repos'], [m.best.day, `busiest day, ${num(m.best.n)}`]] : [])].forEach(([n, k, tint = c.ink], i) => {
-        const x = P + (i % 2) * 470, yy = y[6] + (i >> 1) * (S ? 138 : 122);
-        text(g, n, x, yy, i < 2 ? S ? 88 : 76 : S ? 72 : 62, {w: 800, c: tint, ls: -.03, max: 430}); text(g, k, x, yy + 44, 34, {c: c.soft, max: 430});
-      });
-      m.repos.slice(0, S ? 5 : 3).forEach((r, i) => {
-        const yy = y[7] + i * (S ? 72 : 66);
-        text(g, num(r.commits), P, yy, 44, {w: 800, c: c.ink}); repo(g, r, i, P + 170, yy, 44, {w: 600, c: c.ink, max: W - 2 * P - 170});
-      });
+    // Merged work is zipped up. The open part is the share of commits not merged yet. It starts wide open and is pulled shut in three tugs.
+    zipper: ['Zipper', (W, H, m, c) => {
+      const S = H > 1500, mid = W / 2, u = m.open, top = S ? 680 : 455, end = S ? 1610 : 1105, ny = S ? 1236 : 842, share = u ? u.commits / Math.max(1, m.commits) : 0, pitch = 26, y = S ? [122, 306, 414, 518, 588, 1712, 1786] : [80, 200, 280, 348, 402, 1196, 1258];
+      const TUGS = [[1.5, .75, 0, .3], [2.65, .75, .3, .64], [3.8, .95, .64, 1]], shut = 4.75, length = 9, zipped = t => t >= shut ? 1 : TUGS.reduce((q, [from, len, a, b]) => q + (b - a) * both(seg(t, from, len)), 0), slider = z => { const open = share + (1 - z) * (Math.max(.96, share) - share); return top + (end - top) * open + (open ? 0 : 6); };
+      let pass = 0; while (pass < shut && slider(zipped(pass)) > ny - 106) pass += .02;  // when the slider goes past the numbers on the cloth
+      const line = (g, s, q, size, o, p) => rise(g, s, mid, q, size, {c: c.ink, a: 'center', max: W - 144, ...o}, p);
+      return [length, (g, t) => {
+        const z = zipped(t), at = slider(z), wide = Math.min(mix(400, 150, z), (at - top) * 1.5);
+        g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
+        rise(g, card.name, 72, y[0], 40, {w: 700, c: c.ink, max: 560}, seg(t, .1, .6)); rise(g, 'GitHub Rewind', W - 72, y[0], 40, {c: c.ink, a: 'right'}, seg(t, .2, .6)); line(g, year, y[1], S ? 180 : 134, {w: 800, ls: -.05}, seg(t, .3, .7)); line(g, many(Math.round(m.commits * z), 'commit'), y[2], S ? 80 : 62, {w: 800, ls: -.035}, seg(t, .9, .6));
+        if (u) { line(g, u.commits ? num(u.commits) + ' not merged yet' : 'All of them merged', y[3], S ? 56 : 46, {w: 700, c: c.sun}, seg(t, shut - .1, .6)); if (u.commits) line(g, `+${short(u.added)} \u2212${short(u.removed)} lines waiting`, y[4], S ? 38 : 34, {}, seg(t, shut + .1, .6)); }
+        else line(g, `Longest streak: ${many(m.streak, 'day')}`, y[3], S ? 46 : 40, {c: c.sun}, seg(t, shut - .1, .6));
+        // the two halves of the jacket, curving apart above the slider
+        const edge = q => q >= at ? 0 : wide * Math.pow((at - q) / Math.max(1, at - top), 1.35), points = []; for (let q = top; q < at; q += 6) points.push([edge(q), q]); points.push([0, at]);
+        g.fillStyle = c.lining; g.fillRect(mid - wide - 40, top, 2 * wide + 80, at - top + 4);
+        const glow = 1 - seg(z, .8, .18);  // the code inside the jacket, until it is shut
+        if (glow > 0) {
+          g.save(); g.beginPath(); g.rect(mid - wide - 40, top, 2 * wide + 80, at - top); g.clip(); g.globalAlpha = glow * .5; const run = t * 90, first = Math.floor(run / 44);
+          for (let k = 0; k < 24; k++) { const rnd = j => { const v = Math.sin((k + first) * 12.9898 + j * 78.233) * 43758.5453; return v - Math.floor(v); }; let x = mid - 330 + Math.floor(rnd(1) * 4) * 44; for (let j = 0; j < 4; j++) { const w = 40 + rnd(j + 2) * 130; box(g, x, top + k * 44 - run % 44 + 14, w, 16, 8, [c.plus, '#ffffff', c.metal, c.minus][Math.floor(rnd(j + 8) * 4)]); x += w + 18; } }
+          g.restore();
+        }
+        for (const [side, cloth] of [[-1, c.left], [1, c.right]]) {
+          const far = side < 0 ? 0 : W, shape = off => { g.beginPath(); points.forEach(([d, q], i) => g[i ? 'lineTo' : 'moveTo'](mid + side * (d + off), q)); g.lineTo(mid + side * off, end); };
+          shape(0); g.lineTo(far, end); g.lineTo(far, top); g.closePath(); g.fillStyle = cloth; g.fill();
+          g.lineWidth = 58; g.strokeStyle = '#00000038'; g.save(); g.clip(); shape(29); g.stroke(); g.restore();
+          g.strokeStyle = c.stitch; g.lineWidth = 4; g.setLineDash([16, 11]); shape(78); g.stroke(); shape(94); g.stroke();
+          for (const off of [30, 48]) { g.beginPath(); g.moveTo(Math.abs(far - off), top); g.lineTo(Math.abs(far - off), end); g.stroke(); } g.beginPath(); g.moveTo(mid + side * 100, end - 34); g.lineTo(far, end - 34); g.stroke(); g.setLineDash([]);
+        }
+        const tooth = (x, q, turn) => { g.save(); g.translate(x, q); g.rotate(turn); box(g, -24, -10, 48, 20, 6, c.shade); box(g, -24, -10, 48, 15, 6, c.metal); g.restore(); };
+        for (const side of [-1, 1]) for (let q = end - 20 - (side > 0 ? pitch / 2 : 0); q > top + 16; q -= pitch) { const d = edge(q); tooth(mid + side * (d + 18), q, side * Math.atan2(edge(q - 6) - edge(q + 6), 12)); }
+        box(g, mid - 54, end - 16, 108, 30, 8, c.shade); box(g, mid - 54, end - 16, 108, 22, 8, c.metal);
+        // the slider and its pull, which flips up for each tug and swings when it drops back
+        let flip = 0, swing = 0; for (const [from, len] of TUGS) { flip = Math.max(flip, both(seg(t, from - .22, .22)) * (1 - both(seg(t, from + len - .1, .26)))); const q = t - from - len - .1; if (q > 0) swing = .16 * Math.sin(q * 11) * Math.exp(-q * 2.6) * (1 - seg(t, length - 1.5, 1)); }
+        g.save(); g.translate(mid, at + 46); g.shadowColor = '#00000066'; g.shadowBlur = 22; g.shadowOffsetY = 8;
+        g.fillStyle = c.shade; g.beginPath(); g.moveTo(-61, -44); g.quadraticCurveTo(0, -78, 61, -44); g.lineTo(46, 52); g.quadraticCurveTo(0, 74, -46, 52); g.closePath(); g.fill(); g.shadowColor = 'transparent';
+        g.fillStyle = c.metal; g.beginPath(); g.moveTo(-55, -42); g.quadraticCurveTo(0, -71, 55, -42); g.lineTo(41, 42); g.quadraticCurveTo(0, 60, -41, 42); g.closePath(); g.fill();
+        g.save(); if (flip || swing) { const k = 1 - 2 * flip; g.translate(0, 20); g.rotate(swing); g.scale(1, Math.abs(k) < .06 ? .06 : k); g.translate(0, -20); }
+        g.shadowColor = '#00000066'; g.beginPath(); g.roundRect(-40, 8, 80, 160, 26); g.roundRect(-18, 84, 36, 58, 14); g.fillStyle = c.shade; g.fill('evenodd'); g.shadowColor = 'transparent'; g.beginPath(); g.roundRect(-34, 13, 68, 146, 22); g.roundRect(-23, 79, 46, 68, 17); g.fillStyle = c.metal; g.fill('evenodd'); g.restore();
+        box(g, -13, -30, 26, 62, 13, c.shade); box(g, -8, -26, 16, 50, 8, c.metal); g.restore();
+        [['+', m.added, 'lines added', 247, c.plus], ['\u2212', m.removed, 'lines removed', W - 247, c.minus]].forEach(([sign, n, k, x, tone], i) => { const from = pass + i * .15; rise(g, sign + short(up(n, seg(t, from, 1.6))), x, ny, 112, {w: 800, c: tone, a: 'center', ls: -.045, max: 340}, seg(t, from, .6)); rise(g, k, x, ny + 58, 40, {w: 600, c: tone, a: 'center', max: 340}, seg(t, from + .15, .6)); });
+        line(g, many(up(m.prs, seg(t, shut + .3, 1.2)), 'pull request') + ' merged', y[5], S ? 50 : 44, {w: 700}, seg(t, shut + .3, .6)); line(g, `${many(m.repoCount, 'repo')}, ${many(m.active, 'active day')}${m.tokens && `, ${m.tokens} tokens`}`, y[6], S ? 40 : 36, {}, seg(t, shut + .5, .6));
+      }];
     }],
-    receipt: ['Receipt', (g, W, H, m, c) => {
-      const S = H > 1500, x0 = 110, x1 = W - 110, y0r = S ? 110 : 60, y1r = H - y0r, L = x0 + 64, R = x1 - 64, ink = '#1f1b16', z = S ? 40 : 34, step = S ? 64 : 50;
-      g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
-      g.fillStyle = '#fffdf5'; g.beginPath(); g.moveTo(x0, y0r);
-      const teeth = 30, tw = (x1 - x0) / teeth;
-      for (let i = 0; i < teeth; i++) { g.lineTo(x0 + (i + .5) * tw, y0r - 16); g.lineTo(x0 + (i + 1) * tw, y0r); }
-      g.lineTo(x1, y1r); for (let i = teeth; i > 0; i--) { g.lineTo(x0 + (i - .5) * tw, y1r + 16); g.lineTo(x0 + (i - 1) * tw, y1r); }
-      g.fill();
-      const mid = (s, y, size, o = {}) => text(g, s, W / 2, y, size, {f: MONO, c: ink, a: 'center', max: R - L, ...o});
-      const rule = y => { g.strokeStyle = ink; g.lineWidth = 3; g.setLineDash([12, 10]); g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.setLineDash([]); };
-      const pair = (a, b, y, size = z, w = 500) => { const n = text(g, b, R, y, size, {f: MONO, c: ink, a: 'right', w}); if (typeof a === 'string') text(g, a, L, y, size, {f: MONO, c: ink, w, max: R - L - n - 24}); return n; };
-      let y = y0r + (S ? 120 : 84);
-      mid('GITHUB REWIND', y, S ? 68 : 58, {w: 800}); y += S ? 70 : 50; mid(card.name, y, z, {w: 700}); y += S ? 56 : 44; mid(m.range, y, z - 4); y += S ? 52 : 34; rule(y);
-      const top = m.repos.slice(0, S ? 5 : 3), rest = m.commits - top.reduce((t, r) => t + r.commits, 0);
-      y += step + 4;
-      top.forEach((r, i) => { const n = pair(null, num(r.commits), y); repo(g, r, i, L, y, z, {f: MONO, c: ink, w: 500, max: R - L - n - 24}); y += step; });
-      if (rest > 0) { pair(many(m.repoCount - top.length, 'other repo'), num(rest), y); y += step; }
-      y -= step * .45; rule(y); y += step + 4;
-      if (m.open) { pair('Merged', num(m.commits - m.open.commits), y); y += step; pair('Not merged yet', num(m.open.commits), y); y += step; }
-      y += S ? 22 : 12; pair('COMMITS', num(m.commits), y, S ? 72 : 58, 800); y += step * .62; rule(y); y += step + 4;
-      for (const [a, b] of [['Lines added', '+' + short(m.added)], ['Lines removed', '\u2212' + short(m.removed)], ['Pull requests merged', num(m.prs)], ['Active days', num(m.active)], ...(m.tokens ? [['Tokens', m.tokens]] : [])]) { pair(a, b, y); y += step; }
-      const foot = y1r - (S ? 60 : 38), bars = []; for (let i = 0; i < m.days.length; i += 7) bars.push(m.days.slice(i, i + 7).reduce((a, b) => a + b, 0));
-      const h = Math.min(S ? 210 : 120, foot - 50 - y), unit = (R - L) / (bars.length * 8), big = Math.max(...bars, 1);  // the bar code is the year: one bar a week, thicker for more commits
-      if (h > 40) bars.forEach((b, i) => { g.fillStyle = ink; g.fillRect(L + i * unit * 8, foot - 50 - h, unit * (1 + 5.5 * Math.sqrt(b / big)), h); });
-      mid('See you in ' + (y1 + 1), foot, z - 2, {w: 700});
+    // The petals start as the whole picture and fold away to their corners.
+    cover: ['Cover', (W, H, m, c) => {
+      const S = H > 1500, P = 84, length = 8.6, y = S ? [140, 400, 498, 800, 892, 944, 1072, 1508] : [104, 270, 342, 556, 630, 676, 776, 1122];
+      const petal = (g, x, q, r, turn, alpha, tone) => { g.save(); g.translate(x, q); g.rotate(turn - 34 * Math.PI / 180); g.globalAlpha = alpha; box(g, -r, -r, 2 * r, 2 * r, [r * .16, r, r, r], tone); g.restore(); };
+      const stats = [[p => '+' + short(up(m.added, p)), 'lines of code added', c.plus], [p => '\u2212' + short(up(m.removed, p)), 'lines removed', c.minus], [p => num(up(m.active, p)), 'active days'], [p => num(up(m.prs, p)), 'pull requests merged'],
+        ...(S ? [[p => num(up(m.repoCount, p)), m.repoCount === 1 ? 'repo' : 'repos'], [() => m.best.day, `busiest day, ${num(m.best.n)}`]] : [])];
+      return [length, (g, t) => {
+        const a = both(seg(t, .15, 1.25)), b = both(seg(t, .35, 1.3)), calm = 1 - seg(t, length - 2, 1.8), sway = Math.sin(t * .9) * .07 * calm * a;
+        g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
+        petal(g, W, S ? 250 : 130, mix(2500, S ? 330 : 270, a) * (1 + .035 * Math.sin(t * 1.3) * calm * a), (1 - a) * 1.4 + sway, mix(1, .3, a), c.a); petal(g, W * .98, H * .97, mix(2600, S ? 380 : 300, b) * (1 + .035 * Math.sin(t * 1.1 + 2) * calm * b), (b - 1) * 1.2 - sway, mix(.85, .3, b), c.b);
+        rise(g, card.name, P, y[0], 42, {w: 700, c: c.soft, max: W - 2 * P}, seg(t, .9, .6)); roll(g, year, P - 8, y[1], S ? 300 : 210, {w: 800, c: c.ink, ls: -.05, max: W - 2 * P}, seg(t, .5, 1.5));
+        const size = S ? 92 : 70, pen = both(seg(t, 1.2, 1)); if (pen > 0) { g.save(); if (pen < 1) { g.beginPath(); g.rect(0, y[2] - size, P + size * 8.3 * pen, size * 1.42); g.clip(); } text(g, 'GitHub Rewind', P, y[2], size, {f: SERIF, c: c.soft}); g.restore(); }  // written from left to right
+        rise(g, num(up(m.commits, seg(t, 1.7, 1.9))), P - 6, y[3], S ? 260 : 190, {w: 800, c: c.ink, ls: -.05, max: W - 2 * P}, seg(t, 1.7, .7)); rise(g, 'commits', P, y[4], 52, {w: 700, c: c.ink}, seg(t, 2, .6));
+        if (m.open) rise(g, `${num(m.open.commits)} of them not merged yet`, P, y[5], 38, {c: c.soft, max: 450}, seg(t, 2.25, .6)); if (m.tokens) rise(g, tokensAt(seg(t, 2.35, 1.4)), P + (m.open ? 470 : 0), y[5], 38, {c: c.soft, max: 430}, seg(t, 2.35, .6));
+        stats.forEach(([n, k, tone = c.ink], i) => { const x = P + (i % 2) * 470, q = y[6] + (i >> 1) * (S ? 138 : 122), from = 2.8 + i * .17; rise(g, n(seg(t, from, 1.4)), x, q, i < 2 ? S ? 88 : 76 : S ? 72 : 62, {w: 800, c: tone, ls: -.03, max: 430}, seg(t, from, .6)); rise(g, k, x, q + 44, 34, {c: c.soft, max: 430}, seg(t, from + .12, .6)); });
+        m.repos.slice(0, S ? 5 : 3).forEach((r, i) => {
+          const q = y[7] + i * (S ? 72 : 66), from = 4.1 + i * .2, p = both(seg(t, from + .15, .5)); rise(g, num(up(r.commits, seg(t, from, 1.1))), P, q, 44, {w: 800, c: c.ink}, seg(t, from, .5));
+          if (p > 0) { g.save(); if (p < 1) { g.beginPath(); g.rect(P + 160, q - 60, (W - P - 160) * p, 90); g.clip(); } repo(g, r, i, P + 170, q, 44, {w: 600, c: c.ink, max: W - 2 * P - 170}); g.restore(); }
+        });
+      }];
     }],
-    calendar: ['Calendar', (g, W, H, m, c) => {
-      const S = H > 1500, P = 80, {ink, ramp} = c;
-      g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
-      text(g, card.name, P, S ? 150 : 110, 42, {w: 700, c: c.soft, max: W - 2 * P});
-      const wide = text(g, year, P - 6, S ? 330 : 256, S ? 200 : 160, {w: 800, c: ink, ls: -.05});
-      text(g, many(m.commits, 'commit'), P, S ? 416 : 326, S ? 60 : 50, {w: 800, c: ink, ls: -.02, max: W - 2 * P});
-      lines(g, m, W - P, S ? 268 : 196, S ? 54 : 46, {plus: c.soft, minus: c.minus, a: 'right'}); text(g, 'lines of code', W - P, S ? 318 : 242, 36, {c: ink, a: 'right', max: W - 2 * P - wide});
-      if (m.open) text(g, `${num(m.open.commits)} not merged yet`, W - P, S ? 412 : 322, 36, {c: c.soft, a: 'right', max: 400});
-      const some = m.days.filter(Boolean).sort((a, b) => a - b), cut = [.25, .5, .8].map(q => some[Math.floor(q * (some.length - 1))] || 0);
-      const cols = S ? 3 : 4, gap = S ? 48 : 32, cw = (W - 2 * P - gap * (cols - 1)) / cols, d = cw / 7, high = 50 + 6 * d + (S ? 24 : 12), top = S ? 520 : 412;
+    // Printed out of a machine, torn off, and its bar code scanned.
+    receipt: ['Receipt', (W, H, m, c) => {
+      const S = H > 1500, x0 = 110, x1 = W - 110, y0r = S ? 110 : 60, y1r = H - y0r, L = x0 + 64, R = x1 - 64, ink = '#1f1b16', z = S ? 40 : 34, step = S ? 64 : 50, slot = S ? 1640 : 1120, rows = 26, from = .7, done = 6.1, length = 11, spot = {};
+      const paper = g => { const teeth = 30, tw = (x1 - x0) / teeth; g.beginPath(); g.moveTo(x0, y0r); for (let i = 0; i < teeth; i++) { g.lineTo(x0 + (i + .5) * tw, y0r - 16); g.lineTo(x0 + (i + 1) * tw, y0r); } g.lineTo(x1, y1r); for (let i = teeth; i > 0; i--) { g.lineTo(x0 + (i - .5) * tw, y1r + 16); g.lineTo(x0 + (i - 1) * tw, y1r); } g.fillStyle = '#fffdf5'; };
+      function print(g) {
+        const mid = (s, y, size, o = {}) => text(g, s, W / 2, y, size, {f: MONO, c: ink, a: 'center', max: R - L, ...o});
+        const rule = y => { g.strokeStyle = ink; g.lineWidth = 3; g.setLineDash([12, 10]); g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.setLineDash([]); };
+        const pair = (a, b, y, size = z, w = 500) => { const n = text(g, b, R, y, size, {f: MONO, c: ink, a: 'right', w}); if (typeof a === 'string') text(g, a, L, y, size, {f: MONO, c: ink, w, max: R - L - n - 24}); return n; };
+        let y = y0r + (S ? 120 : 84); paper(g); g.fill();
+        mid('GITHUB REWIND', y, S ? 68 : 58, {w: 800}); y += S ? 70 : 50; mid(card.name, y, z, {w: 700}); y += S ? 56 : 44; mid(m.range, y, z - 4); y += S ? 52 : 34; rule(y);
+        const top = m.repos.slice(0, S ? 5 : 3), rest = m.commits - top.reduce((t, r) => t + r.commits, 0);
+        y += step + 4;
+        top.forEach((r, i) => { const n = pair(null, num(r.commits), y); repo(g, r, i, L, y, z, {f: MONO, c: ink, w: 500, max: R - L - n - 24}); y += step; });
+        if (rest > 0) { pair(many(m.repoCount - top.length, 'other repo'), num(rest), y); y += step; }
+        y -= step * .45; rule(y); y += step + 4;
+        if (m.open) { pair('Merged', num(m.commits - m.open.commits), y); y += step; pair('Not merged yet', num(m.open.commits), y); y += step; }
+        y += S ? 22 : 12; spot.total = y; pair('COMMITS', num(m.commits), y, S ? 72 : 58, 800); y += step * .62; rule(y); y += step + 4;
+        for (const [a, b] of [['Lines added', '+' + short(m.added)], ['Lines removed', '\u2212' + short(m.removed)], ['Pull requests merged', num(m.prs)], ['Active days', num(m.active)], ...(m.tokens ? [['Tokens', m.tokens]] : [])]) { pair(a, b, y); y += step; }
+        const foot = y1r - (S ? 60 : 38), bars = []; for (let i = 0; i < m.days.length; i += 7) bars.push(m.days.slice(i, i + 7).reduce((a, b) => a + b, 0));
+        const h = Math.min(S ? 210 : 120, foot - 50 - y), unit = (R - L) / (bars.length * 8), big = Math.max(...bars, 1);  // the bar code is the year: one bar a week, thicker for more commits
+        if (h > 40) { spot.code = [foot - 50 - h, h]; bars.forEach((b, i) => { g.fillStyle = ink; g.fillRect(L + i * unit * 8, foot - 50 - h, unit * (1 + 5.5 * Math.sqrt(b / big)), h); }); }
+        mid('See you in ' + (y1 + 1), foot, z - 2, {w: 700});
+      }
+      let sheet = null;  // printed once, a little larger than it is shown, so it stays sharp close up
+      return [length, (g, t) => {
+        g.fillStyle = c.bg; g.fillRect(0, 0, W, H); if (t >= length) return print(g);
+        if (!sheet) { sheet = document.createElement('canvas'); sheet.width = W * 1.25; sheet.height = H * 1.25; const s = sheet.getContext('2d'); s.scale(1.25, 1.25); print(s); }
+        const k = seg(t, from, done - from) * rows, fed = Math.min(1, (Math.floor(k) + (k < rows ? both(Math.min(1, k % 1 * 1.55)) : 0)) / rows), going = t > from && t < done, zoom = mix(1.14, 1, both(seg(t, done - 1.6, 1.8)));
+        const off = both(seg(t, done + .1, .7)), w = seg(t, done + .2, 1.5), dy = mix(slot - y1r - 18, 0, both(seg(t, done + .35, .75))) + (1 - fed) * (y1r - y0r + 34);
+        g.save(); g.translate(W / 2, slot); g.scale(zoom, zoom); g.translate(-W / 2, -slot);
+        g.save(); if (off < 1) { g.beginPath(); g.rect(-200, -400, W + 400, slot + 400 + off * (H - slot + 420)); g.clip(); }  // the paper only shows once it is out of the machine
+        g.translate(W / 2 + (going ? 1.6 * Math.sin(t * 95) : 0), H / 2 + dy); g.rotate(.022 * Math.sin(w * Math.PI * 3) * (1 - w)); g.translate(-W / 2, -H / 2);
+        const gone = seg(t, length - 1.2, .9); g.save(); g.shadowColor = `rgba(0,0,0,${.3 * (1 - gone)})`; g.shadowBlur = 46; g.shadowOffsetY = 16; paper(g); g.fill(); g.restore(); g.drawImage(sheet, 0, 0, W, H);
+        fade(g, 1 - gone, () => { const p = both(seg(t, done + 2.7, .55)), size = S ? 72 : 58; g.globalCompositeOperation = 'multiply'; if (p > 0) box(g, L - 16, spot.total - size * .89, (R - L + 32) * p, size * 1.17, 12, '#ffe14d'); });
+        const scan = seg(t, done + 1.35, 1.25); if (spot.code && scan > 0 && scan < 1) { const [q, h] = spot.code, x = mix(L - 10, R + 10, (1 - Math.cos(scan * Math.PI * 2)) / 2); g.save(); g.shadowColor = '#ff2a2a'; g.shadowBlur = 34; g.fillStyle = '#ff3b3b'; g.fillRect(x - 4, q - 14, 8, h + 28); g.globalAlpha = .16; g.fillRect(x - 46, q - 14, 92, h + 28); g.restore(); }
+        g.restore();
+        if (off < 1) {  // the machine
+          g.translate(0, off * (H - slot + 360)); g.save(); g.shadowColor = '#00000055'; g.shadowBlur = 50; g.shadowOffsetY = -6; box(g, 34, slot - 26, W - 68, 700, 46, '#2b2723'); g.restore();
+          box(g, 74, slot - 8, W - 148, 22, 11, '#0e0c0a'); box(g, 34, slot + 60, W - 68, 6, 3, '#ffffff14'); g.beginPath(); g.arc(120, slot + 124, 15, 0, 7); g.fillStyle = going && Math.floor(t * 9) % 2 ? '#7dffa8' : '#2f7d4b'; g.fill(); text(g, going ? 'PRINTING ' + year : t < done ? 'READY' : 'DONE', 154, slot + 137, 38, {f: MONO, w: 700, c: '#f3ead9'});
+        }
+        g.restore();
+      }];
+    }],
+    // The year runs through its days and each active one flips to its colour. The busiest day sends out a ripple, then the longest run hops.
+    calendar: ['Calendar', (W, H, m, c) => {
+      const S = H > 1500, P = 80, {ink, ramp} = c, some = m.days.filter(Boolean).sort((a, b) => a - b), cut = [.25, .5, .8].map(q => some[Math.floor(q * (some.length - 1))] || 0);
+      const cols = S ? 3 : 4, gap = S ? 48 : 32, cw = (W - 2 * P - gap * (cols - 1)) / cols, d = cw / 7, side = d - 4, high = 50 + 6 * d + (S ? 24 : 12), top = S ? 520 : 412, cells = [], first = [];
       m.months.forEach((mo, i) => {
-        const x = P + (i % cols) * (cw + gap), y = top + Math.floor(i / cols) * high; text(g, mo.name, x, y, 32, {w: 700, c: ink});
-        const lead = (new Date(mo.key + '-01T00:00:00Z').getUTCDay() + 6) % 7;
-        for (const [day, n] of mo.days) {
-          const at = lead + day.getUTCDate() - 1;
-          box(g, x + (at % 7) * d, y + 18 + Math.floor(at / 7) * d, d - 4, d - 4, 6, ramp[!n ? 0 : 1 + cut.filter(q => n > q).length]);
-        }
+        const x = P + (i % cols) * (cw + gap), y = top + Math.floor(i / cols) * high, lead = (new Date(mo.key + '-01T00:00:00Z').getUTCDay() + 6) % 7; first.push(cells.length);
+        for (const [day, n] of mo.days) { const at = lead + day.getUTCDate() - 1; cells.push({x: x + (at % 7) * d, y: y + 18 + Math.floor(at / 7) * d, n, tone: !n ? 0 : 1 + cut.filter(q => n > q).length}); }
       });
-      text(g, `Busiest day: ${m.best.day}, ${many(m.best.n, 'commit')}`, P, H - (S ? 128 : 100), 38, {w: 700, c: ink, max: W - 2 * P});
-      text(g, `${many(m.active, 'active day')}, longest run ${m.streak}${m.tokens && `, ${m.tokens} tokens`}`, P, H - (S ? 74 : 50), 38, {c: ink, max: W - 2 * P});
+      const N = cells.length, before = m.days.length - N, best = cells[m.best.i - before], sum = cells.reduce((t, q) => t + q.n, 0), upto = []; cells.reduce((t, q, i) => upto[i] = t + q.n, 0);
+      let long = 0, end = 0; m.days.reduce((r, v, i) => { r = v ? r + 1 : 0; if (r > long) { long = r; end = i; } return r; }, 0); const a = end - long + 1 - before, b = end - before;  // the longest run
+      const from = 1.7, run = clamp(N * .03, 1, 5.2), wave = from + run + .35, hop = wave + 1.15, lag = Math.min(.032, .9 / Math.max(1, long)), length = hop + 3.4, when = i => from + run * i / N;
+      return [length, (g, t) => {
+        const i = clamp(Math.floor((t - from) / run * N), -1, N - 1), part = i < 0 ? 0 : i >= N - 1 ? 1 : upto[i] / Math.max(1, sum), rippling = best && t > wave && t < wave + 1.6;
+        g.fillStyle = c.bg; g.fillRect(0, 0, W, H); rise(g, card.name, P, S ? 150 : 110, 42, {w: 700, c: c.soft, max: W - 2 * P}, seg(t, .1, .6));
+        const big = {w: 800, c: ink, ls: -.05, max: 480}, yy = S ? 330 : 256, size = S ? 200 : 160; g.save(); g.globalAlpha = 0; const wide = text(g, year, P - 6, yy, size, big); g.restore(); roll(g, year, P - 6, yy, size, big, seg(t, .15, 1.4));
+        rise(g, many(Math.round(m.commits * part), 'commit'), P, S ? 416 : 326, S ? 60 : 50, {w: 800, c: ink, ls: -.02, max: W - 2 * P}, seg(t, .8, .6));
+        fade(g, seg(t, 1, .6), () => { lines(g, {added: Math.round(m.added * part), removed: Math.round(m.removed * part)}, W - P, S ? 268 : 196, S ? 54 : 46, {plus: c.soft, minus: c.minus, a: 'right'}); text(g, 'lines of code', W - P, S ? 318 : 242, 36, {c: ink, a: 'right', max: W - 2 * P - wide}); });
+        if (m.open) rise(g, `${num(m.open.commits)} not merged yet`, W - P, S ? 412 : 322, 36, {c: c.soft, a: 'right', max: 400}, seg(t, wave - .3, .6));
+        m.months.forEach((mo, k) => fade(g, seg(t, .5 + k * .05, .4) * mix(.35, 1, seg(t, when(first[k]) - .1, .3)), () => text(g, mo.name, P + (k % cols) * (cw + gap), top + Math.floor(k / cols) * high, 32, {w: 700, c: ink})));
+        const over = [];
+        cells.forEach((q, k) => {
+          let sx = back(seg(t, .45 + (q.x + q.y - top) / 2600, .5)), sy = sx, dx = 0, dy = 0, tone = 0; if (sx <= 0) return;
+          if (q.tone) { const f = both(seg(t, when(k), .42)); sx *= Math.max(.05, Math.abs(Math.cos(f * Math.PI))); sy *= 1 + .34 * Math.sin(f * Math.PI) * (f < 1); if (f >= .5) tone = q.tone; }
+          if (rippling) { const r = Math.hypot(q.x - best.x, q.y - best.y), off = r - (t - wave) * 1500; if (Math.abs(off) < 170) { const w = Math.cos(off / 170 * Math.PI / 2) ** 2; sx *= 1 + .1 * w; sy *= 1 + .1 * w; dx = (q.x - best.x) / (r || 1) * 9 * w; dy = (q.y - best.y) / (r || 1) * 9 * w - 12 * w; } }
+          const pulse = (at, len) => { const p = seg(t, at, len); return p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0; }, jump = k >= a && k <= b ? pulse(hop + (k - a) * lag, .5) : 0, swell = q === best ? pulse(wave - .25, 1.3) : 0; dy -= 20 * jump; sx *= 1 + .1 * jump + 1.1 * swell; sy *= 1 + .1 * jump + 1.1 * swell;
+          const paint = () => { const w = side * sx, h = side * sy; box(g, q.x + dx + (side - w) / 2, q.y + dy + (side - h) / 2, w, h, 6 * Math.min(1, sx), ramp[tone]); }; if (jump || swell) over.push(paint); else paint();
+        }); over.forEach(paint => paint());
+        if (i >= 0 && t < from + run) { const q = cells[i]; g.strokeStyle = ink; g.lineWidth = 4; g.beginPath(); g.roundRect(q.x - 6, q.y - 6, side + 12, side + 12, 11); g.stroke(); }
+        rise(g, `Busiest day: ${m.best.day}, ${many(up(m.best.n, seg(t, wave, 1)), 'commit')}`, P, H - (S ? 128 : 100), 38, {w: 700, c: ink, max: W - 2 * P}, seg(t, wave, .6)); rise(g, `${many(m.active, 'active day')}, longest run ${m.streak}${m.tokens && `, ${m.tokens} tokens`}`, P, H - (S ? 74 : 50), 38, {c: ink, max: W - 2 * P}, seg(t, hop, .6));
+      }];
     }],
-    branches: ['Branches', (g, W, H, m, c) => {
-      const S = H > 1500, P = 80, sun = c.sun, sky = c.soft, trunk = 252, tip = 660;
-      g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
-      text(g, card.name, P, S ? 146 : 100, 42, {w: 700, c: sky, max: W - 2 * P});
-      text(g, year, P - 6, S ? 320 : 226, S ? 190 : 134, {w: 800, c: c.ink, ls: -.05});
-      text(g, many(m.commits, 'commit'), W - P, S ? 250 : 166, S ? 66 : 54, {w: 800, c: c.ink, a: 'right', ls: -.03, max: 480});
-      const lw = text(g, 'lines', W - P, S ? 316 : 222, S ? 42 : 38, {c: sky, a: 'right'}); lines(g, m, W - P - lw - 16, S ? 316 : 222, S ? 48 : 42, {plus: c.plus, minus: c.minus, a: 'right'});
-      if (m.tokens) text(g, m.tokens + ' tokens', W - P, S ? 372 : 270, S ? 40 : 36, {c: sky, a: 'right', max: 480});
-      const list = [...m.months].reverse(), top = S ? 430 : 300, bottom = H - (S ? 190 : 130), row = (bottom - top) / list.length, most = Math.max(...list.map(x => x.merged), 1);
-      const at = i => top + row * (i + .42);
-      g.lineWidth = 10; g.lineCap = 'round'; g.strokeStyle = sky; g.beginPath(); g.moveTo(trunk, at(0)); g.lineTo(trunk, bottom); g.stroke();
-      list.forEach((mo, i) => {
-        const y = at(i), low = y + row * .5;
-        if (mo.open) {
-          g.strokeStyle = sun; g.lineWidth = 6; g.setLineDash([2, 14]); g.beginPath(); g.moveTo(trunk, low); g.lineTo(tip - 150, low); g.bezierCurveTo(tip - 70, low, tip - 90, y, tip - 18, y); g.stroke(); g.setLineDash([]);
-          g.beginPath(); g.arc(tip, y, 15, 0, 7); g.stroke(); text(g, num(mo.open), tip + 40, y + 15, S ? 46 : 40, {w: 800, c: sun, max: W - P - tip - 40});
-        }
-        const r = mo.merged ? 9 + Math.sqrt(mo.merged / most) * (row * .4 - 9) : 7;
-        g.fillStyle = c.bg; g.beginPath(); g.arc(trunk, y, r + 7, 0, 7); g.fill(); g.fillStyle = mo.merged ? c.ink : sky; g.beginPath(); g.arc(trunk, y, r, 0, 7); g.fill();
-        text(g, mo.name, P, y + 13, 38, {w: 600, c: sky}); text(g, num(mo.merged), trunk + row * .4 + 30, y + 16, S ? 46 : 40, {w: 800, c: c.ink});
-      });
-      const fy = H - (S ? 104 : 62);
-      g.fillStyle = c.ink; g.beginPath(); g.arc(P + 14, fy - 12, 14, 0, 7); g.fill(); const w = text(g, 'Merged', P + 44, fy, 36, {c: c.ink});
-      if (m.open) { const x = P + 44 + w + 60; g.strokeStyle = sun; g.lineWidth = 6; g.beginPath(); g.arc(x, fy - 12, 13, 0, 7); g.stroke(); text(g, `Not merged yet: ${num(m.open.commits)}, in ${where(m)}`, x + 30, fy, 36, {c: sun, max: W - P - x - 30}); }
+    // The camera climbs the trunk as it grows, and the unmerged work forks off.
+    branches: ['Branches', (W, H, m, c) => {
+      const S = H > 1500, P = 80, sun = c.sun, sky = c.soft, trunk = 252, tip = 660, list = [...m.months].reverse(), top = S ? 430 : 300, bottom = H - (S ? 190 : 130), row = (bottom - top) / list.length, wide = Math.min(row, 130) * .4, most = Math.max(...list.map(x => x.merged), 1), at = i => top + row * (i + .42);
+      const from = .5, climb = clamp(list.length * .5, 1.8, 5.8), end = from + climb, h = end - .55, length = end + 4.2, when = y => from + climb * (bottom - y) / (bottom - at(0)), fy = H - (S ? 104 : 62);
+      return [length, (g, t) => {
+        const head = mix(bottom, at(0), seg(t, from, climb)), z = mix(1.42, 1, both(seg(t, end - 1, 1.7))), look = mix(bottom - H * .135, at(0), both(seg(t, from - .5, climb + .4)));
+        g.fillStyle = c.bg; g.fillRect(0, 0, W, H); g.save(); g.translate(clamp(-34 * (z - 1) / .42, W - W * z, 0), clamp(H * .47 - look * z, H - H * z, 0)); g.scale(z, z);
+        g.lineWidth = 10; g.lineCap = 'round'; g.strokeStyle = sky; if (t > from) { g.beginPath(); g.moveTo(trunk, head); g.lineTo(trunk, bottom); g.stroke(); }
+        fade(g, seg(t, end + .6, .4) * (1 - seg(t, length - 1, .6)), () => { g.fillStyle = c.ink; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(trunk, mix(bottom, at(0), ((t - end) * .22 + k / 4) % 1), 7, 0, 7); g.fill(); } });  // small commits keep running up the trunk
+        list.forEach((mo, i) => {
+          const y = at(i), low = y + row * .5, s = when(y); if (t < s) return;
+          if (mo.open) {
+            const p = both(seg(t, s + .1, .8)), r = back(seg(t, s + .75, .5)); g.strokeStyle = sun; g.lineWidth = 6;
+            if (p > 0) { g.save(); if (p < 1) { g.beginPath(); g.rect(trunk - 10, y - 60, (tip - trunk + 40) * p, row + 80); g.clip(); } g.setLineDash([2, 14]); g.lineDashOffset = -Math.round((1 - p) * 10) * 16; g.beginPath(); g.moveTo(trunk, low); g.lineTo(tip - 150, low); g.bezierCurveTo(tip - 70, low, tip - 90, y, tip - 18, y); g.stroke(); g.restore(); }
+            if (r > 0) { g.beginPath(); g.arc(tip, y, 15 * r, 0, 7); g.stroke(); } rise(g, num(up(mo.open, seg(t, s + .8, .8))), tip + 40, y + 15, S ? 46 : 40, {w: 800, c: sun, max: W - P - tip - 40}, seg(t, s + .8, .5));
+          }
+          const full = mo.merged ? 9 + Math.sqrt(mo.merged / most) * (wide - 9) : 7, e = back(seg(t, s, .6)), ring = seg(t, s, .7); if (ring < 1) fade(g, (1 - ring) * .7, () => { g.strokeStyle = c.ink; g.lineWidth = 4; g.beginPath(); g.arc(trunk, y, full + 60 * out(ring), 0, 7); g.stroke(); });
+          g.fillStyle = c.bg; g.beginPath(); g.arc(trunk, y, (full + 7) * e, 0, 7); g.fill(); g.fillStyle = mo.merged ? c.ink : sky; g.beginPath(); g.arc(trunk, y, full * e, 0, 7); g.fill();
+          rise(g, mo.name, P, y + 13, 38, {w: 600, c: sky}, seg(t, s, .5)); rise(g, num(up(mo.merged, seg(t, s + .05, .9))), trunk + wide + 30, y + 16, S ? 46 : 40, {w: 800, c: c.ink}, seg(t, s + .05, .5));
+        });
+        if (t > from && t < end) { g.save(); g.shadowColor = c.ink; g.shadowBlur = 40; g.fillStyle = c.ink; g.beginPath(); g.arc(trunk, head, 13, 0, 7); g.fill(); g.restore(); }
+        rise(g, card.name, P, S ? 146 : 100, 42, {w: 700, c: sky, max: W - 2 * P}, seg(t, h, .6)); roll(g, year, P - 6, S ? 320 : 226, S ? 190 : 134, {w: 800, c: c.ink, ls: -.05, max: 440}, seg(t, h, 1.5));
+        rise(g, many(up(m.commits, seg(t, h + .3, 1.6)), 'commit'), W - P, S ? 250 : 166, S ? 66 : 54, {w: 800, c: c.ink, a: 'right', ls: -.03, max: 480}, seg(t, h + .3, .6));
+        fade(g, seg(t, h + .5, .6), () => { const p = seg(t, h + .5, 1.6), lw = text(g, 'lines', W - P, S ? 316 : 222, S ? 42 : 38, {c: sky, a: 'right'}); lines(g, {added: up(m.added, p), removed: up(m.removed, p)}, W - P - lw - 16, S ? 316 : 222, S ? 48 : 42, {plus: c.plus, minus: c.minus, a: 'right'}); });
+        if (m.tokens) rise(g, tokensAt(seg(t, h + .7, 1.6)), W - P, S ? 372 : 270, S ? 40 : 36, {c: sky, a: 'right', max: 480}, seg(t, h + .7, .6));
+        fade(g, seg(t, end + .7, .6), () => {
+          g.fillStyle = c.ink; g.beginPath(); g.arc(P + 14, fy - 12, 14, 0, 7); g.fill(); const w = text(g, 'Merged', P + 44, fy, 36, {c: c.ink});
+          if (m.open) { const x = P + 44 + w + 60; g.strokeStyle = sun; g.lineWidth = 6; g.beginPath(); g.arc(x, fy - 12, 13, 0, 7); g.stroke(); text(g, `Not merged yet: ${num(m.open.commits)}, in ${where(m)}`, x + 30, fy, 36, {c: sun, max: W - P - x - 30}); }
+        }); g.restore();
+      }];
     }],
-    diff: ['Diff', (g, W, H, m, c) => {
-      const S = H > 1500, lh = S ? 80 : 62, fs = S ? 44 : 38, gut = 96, line = {f: MONO, max: W - gut - 90};
-      g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
-      const top = m.lines.slice(0, S ? 5 : 3), size = r => r.added + r.removed, most = Math.max(...top.map(size), 1);
-      const rows = [['h', `diff --git a/${y0 - 1} b/${year}`], ...(S ? [['m', `--- a/${y0 - 1}`], ['m', `+++ b/${year}`]] : []), ['@', `@@ -0,0 +1,${m.commits} @@ ${card.name}`],
-        ['+', many(m.commits, 'commit'), 1.9], ['+', many(m.active, 'active day')], ['+', many(m.prs, 'pull request') + ' merged'], ['+', many(m.repoCount, 'repo')],
-        ['+', short(m.added) + ' lines of code'], ['-', short(m.removed) + ' lines of code'], ...(m.tokens ? [['+', m.tokens + ' tokens']] : []),
-        ...(m.open ? [['<', '<<<<<<< not merged yet'], ['!', many(m.open.commits, 'commit')], ['!', many(m.open.prs, 'open pull request')], ['<', '>>>>>>> ' + (y1 + 1)]] : []),
+    // Typed out line by line with the camera on the cursor. In a row, text is typed and a function of 0 to 1 counts up.
+    diff: ['Diff', (W, H, m, c) => {
+      const S = H > 1500, lh = S ? 80 : 62, fs = S ? 44 : 38, gut = 96, line = {f: MONO, max: W - gut - 90}, top = m.lines.slice(0, S ? 5 : 3), size = r => r.added + r.removed, most = Math.max(...top.map(size), 1), n = (to, say) => p => say(up(to, p));
+      const list = [['h', `diff --git a/${y0 - 1} b/${year}`], ...(S ? [['m', `--- a/${y0 - 1}`], ['m', `+++ b/${year}`]] : []), ['@', `@@ -0,0 +1,${m.commits} @@ ${card.name}`],
+        ['+', n(m.commits, x => many(x, 'commit')), 1.9], ['+', n(m.active, x => many(x, 'active day'))], ['+', n(m.prs, x => many(x, 'pull request') + ' merged')], ['+', many(m.repoCount, 'repo')],
+        ['+', n(m.added, x => short(x) + ' lines of code')], ['-', n(m.removed, x => short(x) + ' lines of code')], ...(m.tokens ? [['+', tokensAt]] : []),
+        ...(m.open ? [['<', '<<<<<<< not merged yet'], ['!', n(m.open.commits, x => many(x, 'commit'))], ['!', n(m.open.prs, x => many(x, 'open pull request'))], ['<', '>>>>>>> ' + (y1 + 1)]] : []),
         [' ', ''], ...top.map((r, i) => ['r', r, 1, i])];
       const paint = {'+': c.add, '-': c.del, '@': c.at, '<': c.wait, '!': [c.wait[0] + '99', c.wait[1]], h: [null, c.ink], m: [null, c.dim], ' ': [null, c.ink], r: [null, c.ink]};
-      const tall = rows.reduce((t, r) => t + lh * (r[2] || 1), 0); let y = Math.max(40, (H - tall) / 2), no = 0;
-      for (const [k, s, z = 1, i] of rows) {
-        const [bg, ink] = paint[k], h = lh * z, base = y + h / 2 + fs * z * .34;
-        if (bg) { g.fillStyle = bg; g.fillRect(0, y, W, h + 1); }
-        if ('+-!'.includes(k)) text(g, String(++no), gut - 26, y + h / 2 + 10, 28, {f: MONO, c: ink, a: 'right'});
-        if (k === '+' || k === '-') text(g, k, gut, base, fs, {f: MONO, c: ink, w: 700});
-        if (k === 'r') {
-          repo(g, s, i, gut, base, fs * .92, {...line, w: 600, c: ink, max: 400});
-          text(g, short(size(s)), gut + 540, base, fs * .92, {f: MONO, c: c.dim, a: 'right'});
-          const all = Math.max(1, Math.round(size(s) / most * 13)), less = Math.min(all - 1, Math.round(all * s.removed / Math.max(1, size(s)))), stat = {f: MONO, w: 700};
-          const at = gut + 566 + text(g, '+'.repeat(all - less), gut + 566, base, fs * .92, {...stat, c: c.add[1]}); if (less) text(g, '-'.repeat(less), at, base, fs * .92, {...stat, c: c.del[1]});
-        } else text(g, s, '+-!'.includes(k) ? gut + 46 : k === '<' || k === '@' || k === 'h' || k === 'm' ? 40 : gut, base, fs * z, {...line, c: ink, w: z > 1 || k === 'h' ? 700 : 500, max: W - ('+-!'.includes(k) ? gut + 90 : 80)});
-        y += h;
-      }
+      const tall = list.reduce((t, r) => t + lh * (r[2] || 1), 0); let y = Math.max(40, (H - tall) / 2), clock = .35;
+      const rows = list.map(([k, s, z = 1, i]) => { const typed = typeof s === 'string', len = k === 'r' ? .5 : typed ? s.length * .021 : z > 1 ? 1.15 : .5, r = {k, s, z, i, y, h: lh * z, from: clock, len}; y += r.h; clock += k === ' ' ? .1 : k === 'r' ? .24 : len * (typed ? 1 : .72) + .09; return r; });
+      const done = clock + .3, length = done + 2.8, eye = t => { const r = rows.findLast(q => t >= q.from) || rows[0]; return r.y + r.h / 2; };
+      return [length, (g, t) => {
+        let look = 0, no = 0, cursor = null; for (let k = -12; k <= 12; k++) look += eye(t + k * .05) / 25; const zoom = mix(1.22, 1, both(seg(t, done - 2.5, 1.5)));
+        g.fillStyle = c.bg; g.fillRect(0, 0, W, H); g.save(); g.translate(0, clamp(H * .53 - look * zoom, H - H * zoom, 0)); g.scale(zoom, zoom);
+        for (const {k, s, z, i, y, h, from, len} of rows) {
+          const [bg, ink] = paint[k], base = y + h / 2 + fs * z * .34, p = seg(t, from, len), w = W * both(seg(t, from - .2, .3)), counted = '+-!'.includes(k); if (counted) no++;
+          if (bg && w) { g.fillStyle = bg; g.fillRect(k === '<' || k === '!' ? W - w : 0, y, w, h + 1); } if (p <= 0) continue;
+          if (counted) text(g, String(no), gut - 26, y + h / 2 + 10, 28, {f: MONO, c: ink, a: 'right'});
+          if (k === '+' || k === '-') text(g, k, gut, base, fs, {f: MONO, c: ink, w: 700});
+          if (k === 'r') {
+            g.save(); if (p < 1) { g.beginPath(); g.rect(0, y, gut + 420 * both(p), h); g.clip(); } repo(g, s, i, gut, base, fs * .92, {...line, w: 600, c: ink, max: 400}); g.restore();
+            text(g, short(up(size(s), p)), gut + 540, base, fs * .92, {f: MONO, c: c.dim, a: 'right'});
+            const all = Math.max(1, Math.round(size(s) / most * 13)), less = Math.min(all - 1, Math.round(all * s.removed / Math.max(1, size(s)))), shown = Math.round(all * p), plus = Math.min(shown, all - less), stat = {f: MONO, w: 700};
+            const at = gut + 566 + (plus ? text(g, '+'.repeat(plus), gut + 566, base, fs * .92, {...stat, c: c.add[1]}) : 0); if (shown > plus) text(g, '-'.repeat(shown - plus), at, base, fs * .92, {...stat, c: c.del[1]});
+          } else if (k !== ' ') {
+            const x = counted ? gut + 46 : 40, o = {...line, c: ink, w: z > 1 || k === 'h' ? 700 : 500, max: W - (counted ? gut + 90 : 80)}; let end;
+            if (typeof s !== 'string') end = text(g, s(p), x, base, fs * z, o); else if (p >= 1) end = text(g, s, x, base, fs * z, o); else { const part = s.slice(0, Math.ceil(s.length * p)); g.save(); g.globalAlpha = 0; text(g, s, x, base, fs * z, o); g.globalAlpha = 1; g.fillText(part, x, base); end = g.measureText(part).width; g.restore(); }
+            cursor = [x + end + 8, y + h / 2 - fs * z * .5, fs * z * .5, fs * z, ink];
+          }
+        }
+        if (cursor && t < done - 1.2 && (t * 2.4 % 1 < .7 || rows.some(r => t >= r.from && t < r.from + r.len))) { g.fillStyle = cursor[4] + 'd8'; g.fillRect(...cursor.slice(0, 4)); }
+        g.restore();
+      }];
     }],
   };
 
-  function draw(canvas, look, scale, go = 1) {
-    const W = 1080, H = pick.tall ? 1920 : 1350, g = canvas.getContext('2d');
-    canvas.width = W * scale; canvas.height = H * scale; g.scale(scale, scale); LOOKS[look][1](g, W, H, numbers(), TINTS[look][tint(look)], go);
+  // A card as a film: it opens finished, runs backwards like a tape, and then plays. `frame` draws any moment of it, `still` the finished card.
+  function film(look) {
+    const W = 1080, H = pick.tall ? 1920 : 1350, [length, paint] = LOOKS[look][1](W, H, numbers(), TINTS[look][tint(look)]), hold = .5, spin = 1.25, intro = hold + spin + .1;
+    return {W, H, length: intro + length, still: g => paint(g, length), frame(g, t) {
+      const p = seg(t, hold, spin), moving = p > 0 && p < 1, seen = seg(t, hold - .3, .2) * (1 - seg(t, hold + spin - .1, .2));
+      g.save(); paint(g, t < hold ? length : p < 1 ? mix(length, 0, p * p * (3 - 2 * p)) : Math.min(length, t - intro)); g.restore();
+      if (moving) for (let k = 0; k < 4; k++) { const y = Math.floor(H - (t * 1500 + k * 517) % (H + 90)), top = Math.max(0, y), h = Math.min(H - top, y + 26 + k * 14 - top); if (h > 0) g.drawImage(g.canvas, 0, top, W, h, (k % 2 ? -1 : 1) * (14 + k * 7), top, W, h); }  // the tape wobbles
+      fade(g, seen, () => {
+        g.fillStyle = '#0b0b12d0'; g.beginPath(); g.arc(W / 2, H / 2, 128, 0, 7); g.fill(); g.fillStyle = g.strokeStyle = '#ffffff'; g.lineJoin = 'round'; g.lineWidth = 10; const by = moving ? -5 * Math.abs(Math.sin(t * 14)) : 0;
+        for (const x of [W / 2 - 66 + by, W / 2 + 4 + by]) { g.beginPath(); g.moveTo(x, H / 2); g.lineTo(x + 56, H / 2 - 42); g.lineTo(x + 56, H / 2 + 42); g.closePath(); g.fill(); g.stroke(); }
+      });
+    }};
   }
-  const main = $('sh-card'), msg = $('sh-msg');
+  function draw(canvas, look, scale) { const f = film(look), g = canvas.getContext('2d'); canvas.width = f.W * scale; canvas.height = f.H * scale; g.scale(scale, scale); f.still(g); }
+
+  const main = $('sh-card'), msg = $('sh-msg'), clip = $('sh-video'), calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   let image = null;  // made ahead of the tap: Safari only shares or copies right after one
   for (const [id, [label]] of Object.entries(LOOKS)) {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.look = id; b.append(document.createElement('canvas'), label);
-    b.querySelector('canvas').setAttribute('aria-hidden', 'true'); b.addEventListener('click', () => { choose(id); }); $('sh-looks').append(b);
+    b.querySelector('canvas').setAttribute('aria-hidden', 'true'); b.addEventListener('click', () => { if (id === pick.look && !live) play(); else choose(id); }); $('sh-looks').append(b);
   }
-  // City and Zipper put themselves together once when chosen. The picture to share is always the finished one.
-  let turn = 0;
-  function choose(look) {
-    pick.look = look; paint(); const mine = turn;
-    if (LOOKS[look][1].length < 6 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let t0; const frame = t => { if (mine !== turn) return; t0 ??= t; const p = Math.min(1, (t - t0) / 700); draw(main, look, 1, 1 - (1 - p) ** 3); if (p < 1) requestAnimationFrame(frame); }; requestAnimationFrame(frame);
+  // The chosen card plays once. Tapping it plays it again or skips to the end. The picture to share is always the finished one.
+  let turn = 0, live = false;
+  function play() {
+    const mine = ++turn, f = film(pick.look), g = main.getContext('2d'); let t0; live = true;
+    const tick = now => { if (mine !== turn) return; t0 ??= now; const t = (now - t0) / 1000; f.frame(g, Math.min(t, f.length)); if (t < f.length) requestAnimationFrame(tick); else live = false; }; requestAnimationFrame(tick);
   }
+  function stop() { turn++; live = false; draw(main, pick.look, 1); }
+  function choose(look) { pick.look = look; paint(); if (!calm()) play(); }
+  main.addEventListener('click', () => { if (live) stop(); else play(); });
+  new MutationObserver(() => { const on = root.classList.contains('on'); if (on && !live && !calm()) play(); else if (!on && live) stop(); }).observe(root, {attributeFilter: ['class']});
   // Swiping the card goes to the next look, and round again after the last.
   const step = by => { const all = Object.keys(LOOKS); choose(all[(all.indexOf(pick.look) + by + all.length) % all.length]); };
   let from = null; const pic = main.parentNode;
@@ -564,41 +663,78 @@
   }
   const masked = () => (card.unmerged && pick.unmerged ? card.unmerged.all : card).repos.some(r => r.private);
   function paint() {
-    const m = numbers(); turn++;
-    draw(main, pick.look, 1); image = new Promise(done => main.toBlob(done, 'image/png'));
+    const m = numbers(); reset(); stop(); image = new Promise(done => main.toBlob(done, 'image/png'));
     main.setAttribute('aria-label', `${card.name}, ${year}: ${many(m.commits, 'commit')} on ${many(m.active, 'day')}, ${many(m.prs, 'pull request')} merged, ${short(m.added)} lines of code added and ${short(m.removed)} removed${m.open ? `, ${many(m.open.commits, 'commit')} not merged yet` : ''}.`);
     root.querySelectorAll('[data-look]').forEach(b => { draw(b.querySelector('canvas'), b.dataset.look, .15); b.setAttribute('aria-pressed', b.dataset.look === pick.look); });
     swatches(); $('sh-size').textContent = 'Size: ' + (pick.tall ? 'story' : 'post');
     $('sh-unmerged').setAttribute('aria-pressed', pick.unmerged); $('sh-unmerged').hidden = !card.unmerged;
     $('sh-tokens').setAttribute('aria-pressed', pick.tokens); $('sh-tokens').hidden = !card.tokens;
-    $('sh-names').setAttribute('aria-pressed', pick.names); $('sh-names').hidden = !masked(); msg.textContent = '';
+    $('sh-names').setAttribute('aria-pressed', pick.names); $('sh-names').hidden = !masked(); msg.textContent = calm() ? 'Tap the card to see it move.' : '';
   }
   $('sh-size').addEventListener('click', () => { pick.tall = !pick.tall; paint(); });
   $('sh-unmerged').addEventListener('click', () => { pick.unmerged = !pick.unmerged; paint(); });
   $('sh-tokens').addEventListener('click', () => { pick.tokens = !pick.tokens; paint(); });
   $('sh-names').addEventListener('click', () => { pick.names = !pick.names; paint(); });
 
-  const fileName = () => `${card.name}-${year}-rewind-${pick.look}.png`.replace(/[^\w.-]+/g, '-');
-  $('sh-save').addEventListener('click', async () => {
-    const a = document.createElement('a'); a.href = URL.createObjectURL(await image); a.download = fileName(); a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 60000); msg.textContent = 'Saved as ' + a.download;
-  });
+  const fileName = kind => `${card.name}-${year}-rewind-${pick.look}.${kind}`.replace(/[^\w.-]+/g, '-');
+  function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); msg.textContent = 'Saved as ' + name; }
+  $('sh-save').addEventListener('click', async () => save(await image, fileName('png')));
   function caption() {
     const m = numbers(), n = m.open ? m.open.commits : 0;
     if (pick.look === 'city') return `A small city, built in ${year}.` + (n ? ` ${many(n, 'commit')} still under construction.` : '');
     if (pick.look === 'zipper') return `${many(m.commits, 'commit')} in ${year}.` + (n ? ` ${num(n)} left to zip up.` : ' All zipped up.');
     return `${many(m.commits, 'commit')} and ${short(m.added)} lines of code in ${year}.`;
   }
-  const can = () => { try { return navigator.canShare({files: [new File([''], 'a.png', {type: 'image/png'})]}); } catch { return false; } };
-  $('sh-share').hidden = !can();
+  const can = file => { try { return navigator.canShare({files: [file]}); } catch { return false; } };
+  $('sh-share').hidden = !can(new File([''], 'a.png', {type: 'image/png'}));
   $('sh-share').addEventListener('click', async () => {
-    try { await navigator.share({files: [new File([await image], fileName(), {type: 'image/png'})], title: `${card.name}, ${year} on GitHub`, text: caption()}); }
+    try { await navigator.share({files: [new File([await image], fileName('png'), {type: 'image/png'})], title: `${card.name}, ${year} on GitHub`, text: caption()}); }
     catch (e) { if (e.name !== 'AbortError') msg.textContent = 'Sharing did not work here. Save the image instead.'; }
   });
   $('sh-copy').hidden = !(window.ClipboardItem && navigator.clipboard);
   $('sh-copy').addEventListener('click', async () => {
     try { await navigator.clipboard.write([new ClipboardItem({'image/png': image})]); msg.textContent = 'Copied. Paste it anywhere.'; }
     catch { msg.textContent = 'Copying did not work here. Save the image instead.'; }
+  });
+
+  // The film as an MP4, made in the browser. Every frame is drawn on its own, so a slow computer only takes longer. `busy` hears how far it is and may say stop.
+  const nap = () => new Promise(done => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); done(); }; c.port2.postMessage(0); });
+  async function movie(f, busy) {
+    let config, info, failed; const parts = [], canvas = document.createElement('canvas'), g = canvas.getContext('2d'); canvas.width = f.W; canvas.height = f.H;
+    for (const [framerate, codec] of [[60, 'avc1.64002a'], [60, 'avc1.4d402a'], [60, 'avc1.42002a'], [30, 'avc1.640028'], [30, 'avc1.420028']]) { const c = {codec, framerate, width: f.W, height: f.H, bitrate: 10e6, avc: {format: 'avc'}}; if ((await VideoEncoder.isConfigSupported(c).catch(() => ({}))).supported) { config = c; break; } }
+    if (!config) throw new Error('no H.264 encoder');
+    const fps = config.framerate, total = Math.round(f.length * fps), coder = new VideoEncoder({error: e => { failed = e; }, output: (chunk, meta) => { const b = new Uint8Array(chunk.byteLength); chunk.copyTo(b); parts.push({b, key: chunk.type === 'key'}); info ??= meta.decoderConfig; }}); coder.configure(config);
+    for (let i = 0; i < total; i++) {
+      if (failed) throw failed; if (!busy(i / total)) { coder.close(); return null; }
+      f.frame(g, i === total - 1 ? f.length : i / fps); const v = new VideoFrame(canvas, {timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps)}); coder.encode(v, {keyFrame: i % (2 * fps) === 0}); v.close();
+      do await nap(); while (coder.encodeQueueSize > 4 && !failed);
+    }
+    await coder.flush(); if (failed) throw failed; coder.close(); return mp4(parts, info, f.W, f.H, fps);
+  }
+  // The smallest MP4 that plays everywhere: one video track, its index in front of the pictures.
+  function mp4(parts, info, W, H, fps) {
+    const n4 = v => [v >>> 24, v >>> 16 & 255, v >>> 8 & 255, v & 255], n2 = v => [v >>> 8 & 255, v & 255], none = k => Array(k).fill(0), word = s => [...s].map(q => q.charCodeAt(0));
+    const atom = (type, ...body) => { const b = body.flat(); return [...n4(b.length + 8), ...word(type), ...b]; }, matrix = [n4(65536), none(12), n4(65536), none(12), n4(1073741824)].flat(), count = parts.length, d = info.description, about = info.colorSpace || {};
+    const colour = [{bt709: 1, bt470bg: 5, smpte170m: 6}[about.primaries] || 1, {bt709: 1, smpte170m: 6, 'iec61966-2-1': 13}[about.transfer] || 1, {bt709: 1, bt470bg: 5, smpte170m: 6}[about.matrix] || 1].flatMap(n2);
+    const avc1 = atom('avc1', none(6), n2(1), none(16), n2(W), n2(H), n4(4718592), n4(4718592), none(4), n2(1), none(32), n2(24), n2(65535), atom('avcC', [...new Uint8Array(d.buffer || d, d.byteOffset || 0, d.byteLength)]), atom('colr', word('nclx'), colour, [about.fullRange ? 128 : 0]));
+    const index = offset => atom('moov', atom('mvhd', none(12), n4(fps), n4(count), n4(65536), n2(256), none(10), matrix, none(24), n4(2)), atom('trak', atom('tkhd', n4(3), none(8), n4(1), none(4), n4(count), none(16), matrix, n4(W * 65536), n4(H * 65536)),
+      atom('mdia', atom('mdhd', none(12), n4(fps), n4(count), n2(21956), none(2)), atom('hdlr', none(8), word('vide'), none(12), word('Video'), none(1)), atom('minf', atom('vmhd', n4(1), none(8)), atom('dinf', atom('dref', none(4), n4(1), atom('url ', n4(1)))),
+        atom('stbl', atom('stsd', none(4), n4(1), avc1), atom('stts', none(4), n4(1), n4(count), n4(1)), atom('stss', none(4), n4(parts.filter(p => p.key).length), parts.flatMap((p, i) => p.key ? n4(i + 1) : [])), atom('stsc', none(4), n4(1), n4(1), n4(count), n4(1)), atom('stsz', none(8), n4(count), parts.flatMap(p => n4(p.b.length))), atom('stco', none(4), n4(1), n4(offset)))))));
+    const type = atom('ftyp', word('isom'), n4(512), word('isomiso2avc1mp41')), start = type.length + index(0).length + 8;
+    return new Blob([new Uint8Array([...type, ...index(start), ...n4(8 + parts.reduce((t, p) => t + p.b.length, 0)), ...word('mdat')]), ...parts.map(p => p.b)], {type: 'video/mp4'});
+  }
+  // On a phone the finished video waits for a second tap, because sharing has to follow one. Elsewhere it is saved right away.
+  let making = 0, busy = false, ready = null;
+  function reset() { making++; busy = false; ready = null; clip.textContent = 'Save video'; }
+  clip.hidden = !('VideoEncoder' in window);
+  clip.addEventListener('click', async () => {
+    if (ready) { try { await navigator.share({files: [ready]}); } catch (e) { if (e.name !== 'AbortError') save(ready, ready.name); } return; }
+    if (busy) { reset(); msg.textContent = 'Stopped.'; return; }
+    reset(); const mine = making, name = fileName('mp4'); busy = true; msg.textContent = 'Making the video. Press again to stop.';
+    try {
+      const blob = await movie(film(pick.look), part => { if (mine === making) clip.textContent = `Video ${Math.floor(part * 100)}%`; return mine === making; }); if (!blob || mine !== making) return; reset();
+      const file = new File([blob], name, {type: 'video/mp4'}); if (matchMedia('(pointer: coarse)').matches && can(file)) { ready = file; clip.textContent = 'Share video'; msg.textContent = 'Your video is ready.'; } else save(file, name);
+    } catch { if (mine === making) { reset(); msg.textContent = 'This browser could not make the video.'; } }
   });
   paint();
 })();

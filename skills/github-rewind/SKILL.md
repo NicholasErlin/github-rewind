@@ -169,14 +169,19 @@ is not obvious. No jokes at someone's expense.
 
 ### The share slide
 
-The last slide lets people pick a card and share it, save it or copy it as a picture. It is part of the
-template: do not write it yourself, only fill in `{{CARD}}`. Paste the `card` object from `data.json` as
-JSON, with every `<` written as `\u003c`. If `{{CARD}}` is left as it is, the slide removes itself.
+The last slide lets people pick a card and share it, save it or copy it as a picture, or save it as a
+video. It is part of the template: do not write it yourself, only fill in `{{CARD}}`. Paste the `card`
+object from `data.json` as JSON, with every `<` written as `\u003c`. If `{{CARD}}` is left as it is, the
+slide removes itself.
 
 - Seven looks: City, Zipper, Cover, Receipt, Calendar, Branches and Diff, each in five colours, as a story
   (1080 × 1920) or a post (1080 × 1350). On a phone, swiping the card changes the look. Every look shows
   commits and lines of code. City draws a building for each month with a window for each day, unmerged work
   under scaffolding, and the languages as the ground. Zipper is open as far as the work is unmerged.
+- Every look moves. The card plays when the slide opens and when a look is picked; tapping it plays it again
+  or skips to the end. With reduced motion on, it waits for the tap. The picture is always the finished card.
+- "Save video" makes a silent MP4 of 8 to 14 seconds in the browser, with nothing to install. The button is
+  there only when the browser can encode video.
 - "Not merged yet" adds or removes the unmerged work, and "Tokens" the token total. Each is there only
   when the data has some.
 - Private repositories are blacked out until the person turns on "Private repo names". Keep the
@@ -202,8 +207,9 @@ the user whether everyone named is fine with it.
 
 Open the file in a browser and go through every slide at desktop width and at about 390 px: no
 overflowing text, no number cut off in a ranked row, counters end on the right value. On the share slide,
-click through all seven looks and check that no private name shows by default. Then tell the user
-where the file is, what period and scope it covers, and anything that was left out or could not be read.
+click through all seven looks, let each play to the end, and check that no private name shows by default.
+Then tell the user where the file is, what period and scope it covers, and anything that was left out or
+could not be read.
 
 The page holds names and work statistics. Keep it local unless the user says where to publish it. The
 cards are made to be shared, the page is not: its slides name private repositories.

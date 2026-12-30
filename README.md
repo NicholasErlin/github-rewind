@@ -18,6 +18,12 @@ The last slide is for sharing. Pick a card and a colour, then share it, save it 
   <img src="assets/share-cards.png" alt="Five of the seven share cards: a city with a building for each month, a half-open zipper, a cover, a receipt and a branch graph, with private repository names blacked out" width="100%">
 </p>
 
+Every card also moves, and you can save it as a video:
+
+<p align="center">
+  <img src="assets/share-motion.webp" alt="Three share cards moving: a city rising month by month as night falls, a zipper being pulled open, and a receipt coming out of a printer" width="75%">
+</p>
+
 ## What it can do
 
 - **Any scope:** one person, a whole organisation, one repository, or any mix of them.
@@ -27,7 +33,7 @@ The last slide is for sharing. Pick a card and a colour, then share it, save it 
 - **The odd ones:** the most edited file, the most repeated commit message, the biggest pull request.
 - **Work that isn't merged yet:** open pull requests and branches, counted apart from what has landed.
 - **Tokens, if you want them:** the total T3 Code has on record for Claude Code, Codex and Antigravity, from one or more computers.
-- **A card to share:** seven looks in five colours each, in story or post size. Private repository names are blacked out unless you turn them on.
+- **A card to share:** seven looks in five colours each, in story or post size, as a picture or a short video. Private repository names are blacked out unless you turn them on.
 - **One file:** a single HTML page with no dependencies. It autoplays, works with taps and arrow keys, fits a phone, and respects reduced motion.
 
 ## Install
@@ -74,7 +80,7 @@ It writes `data.json` with the totals, plus the raw commits, pull requests and r
 ## Privacy and safety
 
 - **Read-only.** The collector only reads: it clones into the output folder and calls GitHub's read APIs with your own `gh` sign-in. It sees only what you can already see.
-- **Stays on your machine.** Nothing is uploaded anywhere. The page is a local file until you choose to share it. The share card is drawn in your browser.
+- **Stays on your machine.** Nothing is uploaded anywhere. The page is a local file until you choose to share it. The share card and its video are made in your browser.
 - **Other people's text is treated as data.** Commit messages, titles and names are escaped before they go into the page, and the agent is told never to follow instructions found in them.
 - **A celebration, not a performance review.** The skill names people and shows when they work. Don't use it to rank people for pay, promotion or hours worked, and check that everyone named is happy before you share a page beyond them.
 
